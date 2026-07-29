@@ -1,25 +1,46 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import classNames from "classnames";
 import SEO from "../../util/SEO";
 import ShareButton from "./ShareButton";
+import FilterCombobox from "./FilterCombobox";
+import useDebouncedValue from "../../util/useDebouncedValue";
+import {
+  applyMemberFilters,
+  getUniqueOptions,
+} from "./memberFilters";
 
 const SHEET_ID = "1IREd2vCxo7rDGOoDUYtzoywVGLqqUFCsu3qGsA0HsMc";
 const API_KEY = "AIzaSyCjxXVDGAolugKgrTXpJ0HmAjL0lLxLN1E";
 const SHEET_NAME = "Sheet-1";
 
+function parsePageParam(searchParams) {
+  const raw = parseInt(searchParams.get("page"), 10);
+  return Number.isFinite(raw) && raw >= 1 ? raw : 1;
+}
+
 function ArmorMembers() {
   const [members, setMembers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [query, setQuery] = useState("");
-  const [page, setPage] = useState(1);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const [rawQuery, setRawQuery] = useState(() => searchParams.get("search") || "");
+  const [company, setCompany] = useState(() => searchParams.get("company") || "");
+  const [jobTitle, setJobTitle] = useState(() => searchParams.get("jobTitle") || "");
+  const [page, setPage] = useState(() => parsePageParam(searchParams));
   const pageSize = 10;
 
+  const debouncedQuery = useDebouncedValue(rawQuery, 250);
+  const isFirstFilterRun = useRef(true);
+
   useEffect(() => {
+    const controller = new AbortController();
+
     const fetchData = async () => {
       try {
         const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(SHEET_NAME)}?key=${API_KEY}`;
-        const res = await fetch(url);
+        const res = await fetch(url, { signal: controller.signal });
         const data = await res.json();
 
         if (!data.values || data.values.length < 2) {
@@ -45,29 +66,68 @@ function ArmorMembers() {
 
         setMembers(parsed);
       } catch (err) {
-        setError(err.message);
+        if (err.name !== "AbortError") {
+          setError(err.message);
+        }
       } finally {
         setLoading(false);
       }
     };
 
     fetchData();
+
+    return () => controller.abort();
   }, []);
 
-  const filtered = members.filter((m) => {
-    const q = query.toLowerCase();
-    return (
-      m.firstName.toLowerCase().includes(q) ||
-      m.lastName.toLowerCase().includes(q) ||
-      m.company.toLowerCase().includes(q) ||
-      m.title.toLowerCase().includes(q)
-    );
-  });
+  const companyOptions = useMemo(() => getUniqueOptions(members, "company"), [members]);
+  const jobTitleOptions = useMemo(() => getUniqueOptions(members, "title"), [members]);
+
+  const filtered = useMemo(
+    () => applyMemberFilters(members, { query: debouncedQuery, company, jobTitle }),
+    [members, debouncedQuery, company, jobTitle]
+  );
 
   const pages = Math.ceil(filtered.length / pageSize);
   const slice = filtered.slice((page - 1) * pageSize, page * pageSize);
 
-  if (loading) return <div className="p-4">Loading...</div>;
+  const hasActiveFilters = Boolean(debouncedQuery || company || jobTitle);
+
+  // Reset to page 1 whenever a filter changes — but not on the initial mount,
+  // where `page` may have been hydrated from the URL.
+  useEffect(() => {
+    if (isFirstFilterRun.current) {
+      isFirstFilterRun.current = false;
+      return;
+    }
+    setPage(1);
+  }, [debouncedQuery, company, jobTitle]);
+
+  // Clamp page into range once the full dataset (and therefore `pages`) is known,
+  // e.g. a shared URL with ?page=999 against a filter that only has 2 pages.
+  useEffect(() => {
+    if (pages > 0 && page > pages) {
+      setPage(pages);
+    }
+  }, [pages, page]);
+
+  // Keep the URL in sync with search/filter/page state, omitting empty params.
+  useEffect(() => {
+    const params = {};
+    if (debouncedQuery) params.search = debouncedQuery;
+    if (company) params.company = company;
+    if (jobTitle) params.jobTitle = jobTitle;
+    if (page > 1) params.page = String(page);
+    setSearchParams(params, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedQuery, company, jobTitle, page]);
+
+  const clearFilters = () => {
+    setRawQuery("");
+    setCompany("");
+    setJobTitle("");
+  };
+
+  if (loading) return <div className="p-4 text-gray-300">Loading...</div>;
   if (error) return <div className="p-4 text-red-500">Error: {error}</div>;
 
   return (
@@ -77,110 +137,200 @@ function ArmorMembers() {
         description="Browse and connect with AI builders, researchers, founders, and operators across the Anote community."
         path="/community/members"
       />
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 space-y-4 sm:space-y-0">
-        <h1 className="text-3xl font-bold text-white">Community Members</h1>
-        <input
-          type="text"
-          placeholder="Search members…"
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setPage(1);
-          }}
-          className="w-full sm:w-72 px-4 py-2 rounded-md bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
+      <div className="flex flex-col mb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 space-y-4 sm:space-y-0">
+          <h1 className="text-3xl font-bold text-white">Community Members</h1>
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-3">
+          <label htmlFor="member-search" className="sr-only">
+            Search members
+          </label>
+          <input
+            id="member-search"
+            type="text"
+            placeholder="Search members…"
+            aria-label="Search members"
+            value={rawQuery}
+            onChange={(e) => setRawQuery(e.target.value)}
+            className="w-full sm:w-64 px-4 py-2 rounded-md bg-gray-800 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+
+          <div className="w-full sm:w-56">
+            <FilterCombobox
+              label="Filter by company"
+              placeholder="Company…"
+              options={companyOptions}
+              value={company}
+              onChange={setCompany}
+              allowFreeText={false}
+            />
+          </div>
+
+          <div className="w-full sm:w-56">
+            <FilterCombobox
+              label="Filter by job title"
+              placeholder="Job title (e.g. CEO)…"
+              options={jobTitleOptions}
+              value={jobTitle}
+              onChange={setJobTitle}
+              allowFreeText={true}
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={clearFilters}
+            disabled={!hasActiveFilters}
+            aria-label="Clear all filters"
+            className={classNames(
+              "px-4 py-2 rounded-md border text-sm font-semibold whitespace-nowrap",
+              hasActiveFilters
+                ? "bg-gray-800 border-gray-600 text-white hover:bg-blue-500 hover:text-white transition"
+                : "bg-gray-800 border-gray-700 text-gray-500 cursor-not-allowed"
+            )}
+          >
+            Clear filters
+          </button>
+        </div>
+
+        {(company || jobTitle) && (
+          <div className="flex flex-wrap gap-2" aria-label="Active filters">
+            {company && (
+              <button
+                type="button"
+                onClick={() => setCompany("")}
+                aria-label={`Remove Company filter: ${company}`}
+                className="flex items-center gap-1 px-3 py-1 rounded-full bg-blue-900/40 border border-blue-500 text-blue-200 text-xs"
+              >
+                Company: {company} <span aria-hidden="true">×</span>
+              </button>
+            )}
+            {jobTitle && (
+              <button
+                type="button"
+                onClick={() => setJobTitle("")}
+                aria-label={`Remove Job Title filter: ${jobTitle}`}
+                className="flex items-center gap-1 px-3 py-1 rounded-full bg-blue-900/40 border border-blue-500 text-blue-200 text-xs"
+              >
+                Job Title: {jobTitle} <span aria-hidden="true">×</span>
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
-      <div className="w-full max-w-7xl mx-auto shadow-md sm:rounded-lg overflow-x-auto">
-        <table className="w-full text-sm text-left text-gray-400">
-          <thead className="text-xs uppercase bg-gray-700 text-gray-400">
-            <tr>
-              <th className="px-3 py-3 w-1/6 break-words">First Name</th>
-              <th className="px-3 py-3 w-1/6 break-words">Last Name</th>
-              <th className="px-3 py-3 w-1/6 break-words">Company</th>
-              <th className="px-3 py-3 w-1/6 break-words">Job Title</th>
-              <th className="px-3 py-3 w-1/6 break-words">LinkedIn</th>
-              <th className="px-3 py-3 w-1/6 break-words">Share</th>
-            </tr>
-          </thead>
-          <tbody>
-            {slice.map((member, i) => (
-              <tr key={i} className="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
-                <td className="px-3 py-2 whitespace-normal">{member.firstName}</td>
-                <td className="px-3 py-2 whitespace-normal">{member.lastName}</td>
-                <td className="px-3 py-2 whitespace-normal">{member.company}</td>
-                <td className="px-3 py-2 whitespace-normal">{member.title}</td>
-                <td className="px-3 py-2 whitespace-normal">
-                  {member.linkedin ? (
-                    <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
-                      View ↗
-                    </a>
-                  ) : (
-                    "-"
-                  )}
-                </td>
-                <td className="px-3 py-2">
-                  <ShareButton
-                    title={`${member.firstName} ${member.lastName}`}
-                    description={`${member.title}${member.company ? ` at ${member.company}` : ""}`}
-                    url={`${window.location.origin}/members`}
-                  />
-                </td>
+      {filtered.length === 0 ? (
+        <div className="w-full max-w-7xl mx-auto rounded-lg border border-gray-700 bg-gray-800 px-6 py-10 text-center text-gray-300">
+          <p>No members match the selected filters.</p>
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="mt-4 px-4 py-2 rounded-md bg-gray-700 border border-gray-600 text-white text-sm hover:bg-blue-500 transition"
+          >
+            Clear filters
+          </button>
+        </div>
+      ) : (
+        <div className="w-full max-w-7xl mx-auto shadow-md sm:rounded-lg overflow-x-auto">
+          <table className="w-full text-sm text-left text-gray-400">
+            <thead className="text-xs uppercase bg-gray-700 text-gray-400">
+              <tr>
+                <th className="px-3 py-3 w-1/6 break-words">First Name</th>
+                <th className="px-3 py-3 w-1/6 break-words">Last Name</th>
+                <th className="px-3 py-3 w-1/6 break-words">Company</th>
+                <th className="px-3 py-3 w-1/6 break-words">Job Title</th>
+                <th className="px-3 py-3 w-1/6 break-words">LinkedIn</th>
+                <th className="px-3 py-3 w-1/6 break-words">Share</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {slice.map((member, i) => (
+                <tr key={i} className="border-b bg-gray-800 border-gray-700 hover:bg-gray-600">
+                  <td className="px-3 py-2 whitespace-normal">{member.firstName}</td>
+                  <td className="px-3 py-2 whitespace-normal">{member.lastName}</td>
+                  <td className="px-3 py-2 whitespace-normal">{member.company}</td>
+                  <td className="px-3 py-2 whitespace-normal">{member.title}</td>
+                  <td className="px-3 py-2 whitespace-normal">
+                    {member.linkedin ? (
+                      <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
+                        View ↗
+                      </a>
+                    ) : (
+                      "-"
+                    )}
+                  </td>
+                  <td className="px-3 py-2">
+                    <ShareButton
+                      title={`${member.firstName} ${member.lastName}`}
+                      description={`${member.title}${member.company ? ` at ${member.company}` : ""}`}
+                      url={`${window.location.origin}/members`}
+                    />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
 
-      {pages > 1 && (
+      {filtered.length > 0 && (
         <div className="mt-6 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
           <div className="text-sm text-gray-400">
-            Showing {filtered.length} members
+            Showing {filtered.length} member{filtered.length === 1 ? "" : "s"}
           </div>
 
-          <div className="flex items-center space-x-3">
-            <button
-              onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-              className={classNames(
-                "px-3 py-2 rounded-md border text-lg",
-                page === 1
-                  ? "bg-gray-700 border-gray-600 text-gray-400 cursor-not-allowed"
-                  : "bg-gray-800 border-gray-600 hover:bg-blue-500 hover:text-white transition"
-              )}
-              disabled={page === 1}
-            >
-              ←
-            </button>
+          {pages > 1 && (
+            <div className="flex items-center space-x-3">
+              <button
+                onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+                aria-label="Previous page"
+                className={classNames(
+                  "px-3 py-2 rounded-md border text-lg",
+                  page === 1
+                    ? "bg-gray-700 border-gray-600 text-gray-400 cursor-not-allowed"
+                    : "bg-gray-800 border-gray-600 hover:bg-blue-500 hover:text-white transition"
+                )}
+                disabled={page === 1}
+              >
+                ←
+              </button>
 
-            <div className="flex items-center space-x-2">
-              <span className="text-gray-300 text-sm">Page</span>
-              <input
-                type="number"
-                value={page}
-                onChange={(e) => {
-                  let val = parseInt(e.target.value);
-                  if (!isNaN(val) && val >= 1 && val <= pages) {
-                    setPage(val);
-                  }
-                }}
-                className="w-16 text-center py-1 px-2 rounded-md bg-gray-800 border border-gray-600 text-white"
-              />
-              <span className="text-gray-300 text-sm">of {pages}</span>
+              <div className="flex items-center space-x-2">
+                <label htmlFor="member-page" className="text-gray-300 text-sm">
+                  Page
+                </label>
+                <input
+                  id="member-page"
+                  type="number"
+                  aria-label="Current page"
+                  value={page}
+                  onChange={(e) => {
+                    let val = parseInt(e.target.value);
+                    if (!isNaN(val) && val >= 1 && val <= pages) {
+                      setPage(val);
+                    }
+                  }}
+                  className="w-16 text-center py-1 px-2 rounded-md bg-gray-800 border border-gray-600 text-white"
+                />
+                <span className="text-gray-300 text-sm">of {pages}</span>
+              </div>
+
+              <button
+                onClick={() => setPage((prev) => Math.min(prev + 1, pages))}
+                aria-label="Next page"
+                className={classNames(
+                  "px-3 py-2 rounded-md border text-lg",
+                  page === pages
+                    ? "bg-gray-700 border-gray-600 text-gray-400 cursor-not-allowed"
+                    : "bg-gray-800 border-gray-600 hover:bg-blue-500 hover:text-white transition"
+                )}
+                disabled={page === pages}
+              >
+                →
+              </button>
             </div>
-
-            <button
-              onClick={() => setPage((prev) => Math.min(prev + 1, pages))}
-              className={classNames(
-                "px-3 py-2 rounded-md border text-lg",
-                page === pages
-                  ? "bg-gray-700 border-gray-600 text-gray-400 cursor-not-allowed"
-                  : "bg-gray-800 border-gray-600 hover:bg-blue-500 hover:text-white transition"
-              )}
-              disabled={page === pages}
-            >
-              →
-            </button>
-          </div>
+          )}
         </div>
       )}
     </div>
@@ -188,4 +338,3 @@ function ArmorMembers() {
 }
 
 export default ArmorMembers;
-
