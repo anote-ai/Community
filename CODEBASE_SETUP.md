@@ -110,7 +110,10 @@ The CI job:
 
 ### Deployment
 
-Deployment is **manual** and triggered via the GitHub Actions UI:
+Deployment to **production runs automatically** after CI passes on `main`
+(the Deploy workflow is triggered by the successful CI run and deploys that
+exact commit). You can also run it by hand, e.g. for staging or to redeploy
+without a code change, via the GitHub Actions UI:
 
 1. Go to **Actions → Deploy** in this repository.
 2. Click **Run workflow**.
