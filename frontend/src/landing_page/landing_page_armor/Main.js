@@ -140,28 +140,28 @@ function Layout({ children }) {
 function Sidebar({ onClose }) {
     const boxes = [
         {
-            image: "/socials/slack-new.png",
+            image: (process.env.PUBLIC_URL + "/socials/slack-new.png"),
             title: "Join Our Slack",
             description: "Connect with our community",
             link: "https://join.slack.com/t/anote-ai/shared_invite/zt-2vdh1p5xt-KWvtBZEprhrCzU6wrRPwNA",
             buttonText: "Join Slack",
         },
         {
-            image: "/socials/github-new.png",
+            image: (process.env.PUBLIC_URL + "/socials/github-new.png"),
             title: "Visit Our GitHub",
             description: "Explore our codebase",
             link: "https://github.com/nv78/OpenAnote",
             buttonText: "View GitHub",
         },
         {
-            image: "/socials/youtube-new.png",
+            image: (process.env.PUBLIC_URL + "/socials/youtube-new.png"),
             title: "Visit Our YouTube",
             description: "Watch demos & tutorials",
             link: "https://www.youtube.com/@anote-ai/videos",
             buttonText: "Watch Videos",
         },
         {
-            image: "/socials/linkedin-new.png",
+            image: (process.env.PUBLIC_URL + "/socials/linkedin-new.png"),
             title: "Visit Our LinkedIn",
             description: "Stay up to date",
             link: "https://www.linkedin.com/company/anote-ai/",
@@ -195,7 +195,7 @@ function Sidebar({ onClose }) {
                     {/* rocket-container animation you already use */}
                     <div className={`rocket-container mr-3`}>
                         <img
-                            src="/logo.png" /* your logo */
+                            src={process.env.PUBLIC_URL + "/logo.png"} /* your logo */
                             alt="Anote"
                             className="h-6 w-6"
                         />

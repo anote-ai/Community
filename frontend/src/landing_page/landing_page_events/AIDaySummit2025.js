@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "../landing_page_styles/Registrations.css";
-import SEO from "../../util/SEO";
+import SEO, { COMMUNITY_URL } from "../../util/SEO";
 import AIDaySummit2025Agenda from "./AIDaySummit2025Agenda";
 import AIDaySummit2025PartnerLogos from "./AIDaySummit2025PartnerLogos";
 import AIDaySummit2025PreferredPartnerLogos from "./AIDaySummit2025PreferredPartnerLogos";
@@ -70,7 +70,7 @@ function Registration() {
         "location": { "@type": "Place", "name": "New York, NY" },
         "organizer": { "@type": "Organization", "name": "Anote AI", "url": "https://anote.ai" },
         "description": "Learn how to make AI more accessible at AI Day Summit 2025.",
-        "url": "https://community.anote.ai/aidaysummit2025"
+        "url": `${COMMUNITY_URL}/aidaysummit2025`
       }}
     />
     <div className="w-screen bg-gray-900 text-white min-h-screen flex items-center justify-center">

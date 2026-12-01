@@ -62,7 +62,7 @@ export default function StartAChapter() {
       <SEO
         title="Start a Chapter"
         description="Bring Anote's AI community to your city. Apply to become a local chapter organizer."
-        path="/community/start-a-chapter"
+        path="/start-a-chapter"
       />
       {/* Background glows */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">

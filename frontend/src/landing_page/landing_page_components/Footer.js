@@ -9,7 +9,7 @@ function Footer() {
             <li className="mb-3">
               <span className="flex title-font font-medium items-center md:justify-start justify-center text-gray-900">
                 <img
-                  src="/logo.png"
+                  src={process.env.PUBLIC_URL + "/logo.png"}
                   alt="logo"
                   className="h-10 w-10"
                   loading="lazy"
@@ -23,7 +23,7 @@ function Footer() {
               {" "}
               <a
                 className="mt-2 text-sm text-anoteblack-100 hover:text-turquoise-300 hover:cursor-pointer"
-                href="https://docs.anote.ai/anew/anotecentricai.html"
+                href="https://anote.ai/docs/human-centered-ai/anotecentricai.html"
                 target="_blank" rel="noreferrer"
               >
                 Human Centered AI
@@ -102,19 +102,19 @@ function Footer() {
             </h2>
             <nav className="list-none mb-10">
               <li className="mb-3">
-                <a className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer" href="https://community.anote.ai/community/events" target="_blank" rel="noreferrer">Events</a>
+                <a className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer" href="https://anote.ai/community/events" target="_blank" rel="noreferrer">Events</a>
               </li>
               <li className="mb-3">
-                <a className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer" href="https://community.anote.ai/community/members" target="_blank" rel="noreferrer">Members</a>
+                <a className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer" href="https://anote.ai/community/members" target="_blank" rel="noreferrer">Members</a>
               </li>
               <li className="mb-3">
-                <a className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer" href="https://community.anote.ai/community/content" target="_blank" rel="noreferrer">Content</a>
+                <a className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer" href="https://anote.ai/community/content" target="_blank" rel="noreferrer">Content</a>
               </li>
               <li className="mb-3">
-                <a className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer" href="https://community.anote.ai/community/agents" target="_blank" rel="noreferrer">Agents</a>
+                <a className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer" href="https://anote.ai/community/agents" target="_blank" rel="noreferrer">Agents</a>
               </li>
               <li className="mb-3">
-                <a className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer" href="https://community.anote.ai/community/news" target="_blank" rel="noreferrer">News</a>
+                <a className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer" href="https://anote.ai/community/news" target="_blank" rel="noreferrer">News</a>
               </li>
             </nav>
           </div>
@@ -129,7 +129,7 @@ function Footer() {
               <li className="mb-3">
                 <a
                   className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer"
-                  href="https://docs.anote.ai/active/classification.html"
+                  href="https://anote.ai/docs/classification/active-classification.html"
                   target="_blank" rel="noreferrer"
                 >
                   Text Classification
@@ -138,7 +138,7 @@ function Footer() {
               <li className="mb-3">
                 <a
                   className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer"
-                  href="https://docs.anote.ai/ner/namedentityrecognition.html"
+                  href="https://anote.ai/docs/ner/namedentityrecognition.html"
                   target="_blank" rel="noreferrer"
                 >
                   Named Entity Recognition
@@ -147,7 +147,7 @@ function Footer() {
               <li className="mb-3">
                 <a
                   className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer"
-                  href="https://docs.anote.ai/prompting/questionanswering.html"
+                  href="https://anote.ai/docs/prompting/active-prompting.html"
                   target="_blank" rel="noreferrer"
                 >
                   Question and Answering
@@ -156,7 +156,7 @@ function Footer() {
               <li className="mb-3">
                 <a
                   className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer"
-                  href="https://docs.anote.ai/structured/identifying.html"
+                  href="https://anote.ai/docs/evaluation/identifying-mislabels.html"
                   target="_blank" rel="noreferrer"
                 >
                   Data Validation
@@ -165,7 +165,7 @@ function Footer() {
               <li className="mb-3">
                 <a
                   className="text-gray-300 hover:text-turquoise-300 hover:cursor-pointer"
-                  href="https://docs.anote.ai/fewshot/fewshotlearning.html"
+                  href="https://anote.ai/docs/fewshot/fewshotlearning.html"
                   target="_blank" rel="noreferrer"
                 >
                   Few Shot Learning
@@ -261,7 +261,7 @@ function Footer() {
             >
               <img
                 className="w-5 h-5"
-                src="/landing_page_assets/social/medium.svg"
+                src={process.env.PUBLIC_URL + "/landing_page_assets/social/medium.svg"}
                 alt="Medium"
                 loading="lazy"
               />

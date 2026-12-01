@@ -283,7 +283,7 @@ const studentPresentations = [
       <SEO
         title="AI Academy"
         description="Explore hands-on AI learning programs, lectures, projects, and community-driven education."
-        path="/community/academy"
+        path="/academy"
       />
       <section className="relative overflow-hidden border-b border-white/10 bg-[#111827]">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(40,178,251,0.16),transparent_28%),radial-gradient(circle_at_top_right,rgba(222,254,71,0.12),transparent_30%),radial-gradient(circle_at_bottom_center,rgba(255,255,255,0.04),transparent_35%)]" />

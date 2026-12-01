@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import AIDayVideo from "../AIDayVideo";
-import SEO from "../../../util/SEO";
+import SEO, { COMMUNITY_URL } from "../../../util/SEO";
 import "../../landing_page_styles/Agenda.css";
 import "../../landing_page_styles/Registrations.css";
 import AIDayVideoNew from "../AIDayVideoNew";
@@ -90,7 +90,7 @@ const [submissionError, setSubmissionError] = useState("");
           "location": { "@type": "Place", "name": "New York, NY" },
           "organizer": { "@type": "Organization", "name": "Anote AI", "url": "https://anote.ai" },
           "description": "Anote's Holiday Party celebrating the Fall team in New York City.",
-          "url": "https://community.anote.ai/holidayparty"
+          "url": `${COMMUNITY_URL}/holidayparty`
         }}
       />
     <div className="w-screen bg-gray-900 text-white flex flex-col items-center justify-center px-6 py-8">

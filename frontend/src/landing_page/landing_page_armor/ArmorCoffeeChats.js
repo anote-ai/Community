@@ -56,7 +56,7 @@ export default function ArmorCoffeeChats() {
       <SEO
         title="Coffee Chats"
         description="Book 1-on-1 conversations with Anote alumni and community members in roles you admire."
-        path="/community/coffeechats"
+        path="/coffeechats"
       />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">

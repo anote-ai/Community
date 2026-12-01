@@ -48,49 +48,49 @@ const GCAL_API_KEY = "AIzaSyCjxXVDGAolugKgrTXpJ0HmAjL0lLxLN1E";
 // → internal route + image. Events not listed here link to the Google Calendar page.
 const MONTH_IMAGES = [
   null,
-  "/events_images/january.png",
-  "/events_images/february.png",
-  "/events_images/march.png",
-  "/events_images/april.png",
-  "/events_images/may.png",
-  "/events_images/june.png",
-  "/events_images/july.png",
-  "/events_images/august.png",
-  "/events_images/september.png",
-  "/events_images/october.png",
-  "/events_images/november.png",
-  "/events_images/december.png",
+  (process.env.PUBLIC_URL + "/events_images/january.png"),
+  (process.env.PUBLIC_URL + "/events_images/february.png"),
+  (process.env.PUBLIC_URL + "/events_images/march.png"),
+  (process.env.PUBLIC_URL + "/events_images/april.png"),
+  (process.env.PUBLIC_URL + "/events_images/may.png"),
+  (process.env.PUBLIC_URL + "/events_images/june.png"),
+  (process.env.PUBLIC_URL + "/events_images/july.png"),
+  (process.env.PUBLIC_URL + "/events_images/august.png"),
+  (process.env.PUBLIC_URL + "/events_images/september.png"),
+  (process.env.PUBLIC_URL + "/events_images/october.png"),
+  (process.env.PUBLIC_URL + "/events_images/november.png"),
+  (process.env.PUBLIC_URL + "/events_images/december.png"),
 ];
 
 const EVENT_ROUTE_MAP = {
   "Anote World Cup Finals Watch Party": {
     path: worldCupPartyPath,
-    image: "/events_images/worldcup.png",
+    image: (process.env.PUBLIC_URL + "/events_images/worldcup.png"),
   },
   "Anote Summer Team Party": {
     path: summerPartyPath,
-    image: "/events_images/august.png",
+    image: (process.env.PUBLIC_URL + "/events_images/august.png"),
   },
 };
 
 const eventsData = [
   //   {
   //   path: feb2026Path,
-  //   image: "/events_images/february.png",
+  //   image: (process.env.PUBLIC_URL + "/events_images/february.png"),
   //   date: "February 12th, 2026",
   //   title: "February AI Meetup NYC",
   //   description: "Network and learn at our AI Meetup in February, focused on practical AI applications."
   // },
   //   {
   //   path: jan2026Path,
-  //   image: "/events_images/january.png",
+  //   image: (process.env.PUBLIC_URL + "/events_images/january.png"),
   //   date: "January 15th, 2026",
   //   title: "January AI Meetup NYC",
   //   description: "Network and learn at our AI Meetup in January, focused on practical AI applications."
   // },
     {
     path: summerPartyPath,
-    image: "/events_images/august.png",
+    image: (process.env.PUBLIC_URL + "/events_images/august.png"),
     date: "August 7th, 2026",
     title: "Anote Summer Team Party",
     description: "Anote's Summer Team Party celebrating our amazing team in New York City.",
@@ -100,7 +100,7 @@ const eventsData = [
   },
   {
     path: worldCupPartyPath,
-    image: "/events_images/worldcup.png",
+    image: (process.env.PUBLIC_URL + "/events_images/worldcup.png"),
     date: "July 19th, 2026",
     title: "Anote World Cup Finals Watch Party",
     description: "Anote's World Cup Finals Watch Party celebrating Soccer in New York City.",
@@ -110,133 +110,133 @@ const eventsData = [
   },
   {
     path: aiAcademySpring2026Path,
-    image: "/events_images/aidayspring2026.png",
+    image: (process.env.PUBLIC_URL + "/events_images/aidayspring2026.png"),
     date: "March 15th, 2026",
     title: "AI Academy Projects",
     description: "Anote's AI Academy Spring 2026 Student Project Presentations."
   },
   {
     path: holidayPartyPath,
-    image: "/events_images/holiday.png",
+    image: (process.env.PUBLIC_URL + "/events_images/holiday.png"),
     date: "December 12th, 2025",
     title: "Anote Holiday Party",
     description: "Anote's Holiday Party to celebrate the Fall team in NYC."
   },
     {
     path: aiDayFall2025Path,
-    image: "/events_images/aidayfall2025.png",
+    image: (process.env.PUBLIC_URL + "/events_images/aidayfall2025.png"),
     date: "December 9th, 2025",
     title: "AI Day Fall 2025",
     description: "Anote's Cornell Tech, Break Through Tech, and Internal Talks."
   },
   //   {
   //   path: databricksPath,
-  //   image: "/events_images/databricks.png",
+  //   image: (process.env.PUBLIC_URL + "/events_images/databricks.png"),
   //   date: "October 23, 2025",
   //   title: "Databricks Meetup NYC",
   //   description: "Anote and Databricks host a halloween themed AI startup meetup in NYC."
   // },
   {
     path: paleBlueDotPath,
-    image: "/events_images/palebluedot.png",
+    image: (process.env.PUBLIC_URL + "/events_images/palebluedot.png"),
     date: "August 20, 2025",
     title: "Pale Blue Dot Launch",
     description: "Anote's Product Launch on Novel Generative AI Research and Development."
   },
   {
     path: anoteMindstoneJuneNYCPath,
-    image: "/events_images/june.png",
+    image: (process.env.PUBLIC_URL + "/events_images/june.png"),
     date: "June 4th, 2025",
     title: "June AI Meetup NYC",
     description: "Network and learn at our AI Meetup in June, focused on cutting-edge developments."
   },
   {
     path: mindstoneMayBostonNewPath,
-    image: "/events_images/december.png",
+    image: (process.env.PUBLIC_URL + "/events_images/december.png"),
     date: "May 9th, 2025",
     title: "May AI Meetup Boston",
     description: "Network and learn at our AI Meetup in April, focused on cutting-edge developments."
   },
   {
     path: anoteMindstoneMayNYCPath,
-    image: "/events_images/may.png",
+    image: (process.env.PUBLIC_URL + "/events_images/may.png"),
     date: "May 7th, 2025",
     title: "May AI Meetup NYC",
     description: "Network and learn at our AI Meetup in May, focused on cutting-edge developments."
   },
   {
     path: mindstoneAprilNYCPath,
-    image: "/events_images/april.png",
+    image: (process.env.PUBLIC_URL + "/events_images/april.png"),
     date: "April 2nd, 2025",
     title: "April AI Meetup NYC",
     description: "Network and learn at our AI Meetup in April, focused on cutting-edge developments."
   },
   {
     path: mindstoneMarchBostonNewPath,
-    image: "/events_images/january.png",
+    image: (process.env.PUBLIC_URL + "/events_images/january.png"),
     date: "March 6th, 2025",
     title: "March AI Meetup Boston",
     description: "Network and learn at our AI Meetup in March, focused on cutting-edge developments."
   },
   {
     path: mindstoneMarchNewPath,
-    image: "/events_images/march.png",
+    image: (process.env.PUBLIC_URL + "/events_images/march.png"),
     date: "March 5th, 2025",
     title: "March AI Meetup NYC",
     description: "Network and learn at our AI Meetup in March, focused on cutting-edge developments."
   },
   {
     path: registrationPath,
-    image: "/events_images/aiday.png",
+    image: (process.env.PUBLIC_URL + "/events_images/aiday.png"),
     date: "February 12th, 2025",
     title: "AI Day Summit 2025",
     description: "Learn how to help make AI more accessible at AI Day Summit 2025."
   },
   {
     path: mindstoneFebruaryPath,
-    image: "/events_images/february.png",
+    image: (process.env.PUBLIC_URL + "/events_images/february.png"),
     date: "February 5th, 2025",
     title: "AI Meetup February",
     description: "Learn at our AI Meetup in February, focused on cutting-edge developments."
   },
   {
     path: bttFallPath,
-    image: "/events_images/btt.png",
+    image: (process.env.PUBLIC_URL + "/events_images/btt.png"),
     date: "December 10th, 2024",
     title: "Break Through AI Talks",
     description: "View Break Through AI Talks on Fine Tuning LLMs and Multimodal RAG Systems."
   },
   {
     path: mindstoneDecemberPath,
-    image: "/events_images/december.png",
+    image: (process.env.PUBLIC_URL + "/events_images/december.png"),
     date: "December 4th, 2024",
     title: "AI Meetup December",
     description: "Learn at our AI Meetup in December, focused on practical AI applications."
   },
   {
     path: mindstoneNovemberPath,
-    image: "/events_images/november.png",
+    image: (process.env.PUBLIC_URL + "/events_images/november.png"),
     date: "November 13th, 2024",
     title: "AI Meetup November",
     description: "Learn at our AI Meetup in November, focused on practical AI applications."
   },
   {
     path: mindstoneOctoberPath,
-    image: "/events_images/october.png",
+    image: (process.env.PUBLIC_URL + "/events_images/october.png"),
     date: "October 2nd, 2024",
     title: "AI Meetup October",
     description: "Learn at our AI Meetup in October, focused on novel AI developments."
   },
   {
     path: panaceaPath,
-    image: "/events_images/panaceaupdated.png",
+    image: (process.env.PUBLIC_URL + "/events_images/panaceaupdated.png"),
     date: "August 8th, 2024",
     title: "Panacea Launch",
     description: "View the launch of our novel artificial intelligence platform, Panacea."
   },
   {
     path: "https://www.youtube.com/watch?v=7I_pBLjMNzs",
-    image: "/events_images/tednew.png",
+    image: (process.env.PUBLIC_URL + "/events_images/tednew.png"),
     date: "March 10th, 2023",
     title: "AI Ted Talk",
     description: "Discover the future of AI at our TEDx talk on Artificial General Intelligence.",
@@ -244,63 +244,63 @@ const eventsData = [
   },
   {
     path: aiDayPath,
-    image: "/events_images/aiday.png",
+    image: (process.env.PUBLIC_URL + "/events_images/aiday.png"),
     date: "February 2nd, 2024",
     title: "AI Day",
     description: "Explore our mission to make AI more accessible at AI Day 2024."
   },
   {
     path: aiDayStartupsDemosPath,
-    image: "/events_images/aidemosnew.png",
+    image: (process.env.PUBLIC_URL + "/events_images/aidemosnew.png"),
     date: "February 2nd, 2024",
     title: "AI Startup Product Demos",
     description: "View Product Demos from promising AI startups at our AI Day."
   },
   {
     path: mindstoneSeptemberPath,
-    image: "/events_images/september.png",
+    image: (process.env.PUBLIC_URL + "/events_images/september.png"),
     date: "September 4th, 2024",
     title: "AI Meetup September",
     description: "Learn at our AI Meetup in September, focused on cutting-edge developments."
   },
   {
     path: mindstoneAugustPath,
-    image: "/events_images/august.png",
+    image: (process.env.PUBLIC_URL + "/events_images/august.png"),
     date: "August 7th, 2024",
     title: "AI Meetup August",
     description: "Learn at our AI Meetup in August, focused on cutting-edge developments."
   },
   {
     path: mindstoneJulyPath,
-    image: "/events_images/july.png",
+    image: (process.env.PUBLIC_URL + "/events_images/july.png"),
     date: "July 10th, 2024",
     title: "AI Meetup July",
     description: "Network and learn at our AI Meetup in July, focused on cutting-edge developments."
   },
   {
     path: mindstoneJunePath,
-    image: "/events_images/june.png",
+    image: (process.env.PUBLIC_URL + "/events_images/june.png"),
     date: "June 5th, 2024",
     title: "AI Meetup June",
     description: "Network and learn at our AI Meetup in June, focused on cutting-edge developments."
   },
   {
     path: mindstoneMayPath,
-    image: "/events_images/may.png",
+    image: (process.env.PUBLIC_URL + "/events_images/may.png"),
     date: "May 1st, 2024",
     title: "AI Meetup May",
     description: "Network and learn at our AI Meetup in May, focused on cutting-edge developments."
   },
   {
     path: mindstoneAprilPath,
-    image: "/events_images/april.png",
+    image: (process.env.PUBLIC_URL + "/events_images/april.png"),
     date: "April 3rd, 2024",
     title: "AI Meetup April",
     description: "Network and learn at our AI Meetup in April, focused on cutting-edge developments."
   },
   {
     path: mindstoneMarchPath,
-    image: "/events_images/march.png",
+    image: (process.env.PUBLIC_URL + "/events_images/march.png"),
     date: "March 6th, 2024",
     title: "AI Meetup March",
     description: "Network and learn at our AI Meetup in March, focused on cutting-edge developments."
@@ -327,7 +327,7 @@ function parseCalendarEvent(gcalEvent) {
     rawDesc = rawDesc.replace(imageMatch[0], "").trim();
   } else if (!image) {
     const month = startISO ? new Date(startISO).getMonth() + 1 : 7;
-    image = MONTH_IMAGES[month] || "/events_images/july.png";
+    image = MONTH_IMAGES[month] || (process.env.PUBLIC_URL + "/events_images/july.png");
   }
 
   return {
@@ -434,7 +434,7 @@ const ArmorEvents = () => {
       <SEO
         title="Events"
         description="Find upcoming meetups, hackathons, workshops, and gatherings online and in person."
-        path="/community/events"
+        path="/events"
       />
       <div className="mx-auto px-4 sm:px-6 lg:px-8">
         {/* Toolbar: filter tabs + view toggle */}

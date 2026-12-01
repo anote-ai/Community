@@ -111,7 +111,7 @@ export default function ArmorMain() {
       <SEO
         title="Home"
         description="Join 2,000+ AI builders, researchers, and operators. Discover events, courses, agents, jobs, and more."
-        path="/community/home"
+        path="/"
       />
       {/* Background glows */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">

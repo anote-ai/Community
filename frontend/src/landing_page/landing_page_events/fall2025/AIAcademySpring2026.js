@@ -169,7 +169,7 @@
 // export default AIAcademyPresentationsSpring2026;
 
 import "../../landing_page_styles/Agenda.css";
-import SEO from "../../../util/SEO";
+import SEO, { COMMUNITY_URL } from "../../../util/SEO";
 
 function AIAcademyPresentationsSpring2026() {
   const agendaItems = [
@@ -201,7 +201,7 @@ function AIAcademyPresentationsSpring2026() {
           "location": { "@type": "Place", "name": "New York, NY" },
           "organizer": { "@type": "Organization", "name": "Anote AI", "url": "https://anote.ai" },
           "description": "Anote AI Academy Spring 2026 student project presentations.",
-          "url": "https://community.anote.ai/aiacademyspring2026"
+          "url": `${COMMUNITY_URL}/aiacademyspring2026`
         }}
       />
       <div className="mx-auto max-w-7xl px-6 pt-24">

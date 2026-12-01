@@ -6,8 +6,9 @@ import "./landing_page_styles/LandingPageSampleProjects.css";
 import "./landing_page_styles/LandingPageEllipse.css";
 import "./landing_page_styles/LandingPageLabel.css";
 import "./landing_page_styles/LandingPageFooter.css";
-import { Routes, Route, Navigate } from "react-router-dom";
-import { communityBase } from "../constants/RouteConstants";
+import { Routes, Route } from "react-router-dom";
+import LegacyCommunityRedirect from "./LegacyCommunityRedirect";
+import { communityBase, legacyCommunityBase } from "../constants/RouteConstants";
 import CityOrganizer from "./landing_page_armor/CityOrganizer";
 import RequestOpportunities from "./landing_page_armor/RequestOpportunities";
 import LocalPOCs from "./landing_page_armor/LocalPOCs";
@@ -145,6 +146,7 @@ function LandingPage() {
         <Routes>
           <Route index element={<Main />} />,
           <Route path={aiDayPath} index element={<AIDay />} />
+          <Route path={`${legacyCommunityBase}/*`} element={<LegacyCommunityRedirect />} />
           <Route path={`${communityBase}/*`} element={<Main />} />
           <Route path={panaceaPath} index element={<Panacea />} />
           <Route path={paleBlueDotPath} index element={<PaleBlueDot />} />
@@ -185,7 +187,6 @@ function LandingPage() {
           <Route path={cityOrganizerPath} element={<CityOrganizer/>} />
           <Route path={featureVenuePath} index element={<FeatureVenue />} />
           <Route path={requestArmorOpportunitiesPath} element={<RequestOpportunities />} />
-          <Route path="*" element={<Navigate replace to="/" />} />
         </Routes>
       </div>
       <Footer />

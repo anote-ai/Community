@@ -19,7 +19,7 @@ function PageTracker({subdomain}) {
 
 function App() {
   return (
-    <Router>
+    <Router basename={process.env.PUBLIC_URL || "/"}>
       <PageTracker subdomain="landingpage" />
       <LandingPage />
     </Router>

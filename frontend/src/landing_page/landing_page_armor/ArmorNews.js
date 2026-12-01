@@ -213,7 +213,7 @@ export default function ArmorNews({
       <SEO
         title="AI News"
         description="Stay current with major updates, launches, and trends across the AI ecosystem."
-        path="/community/news"
+        path="/news"
       />
       <Header count={filtered.length} page={currentPage} pages={totalPages} />
 

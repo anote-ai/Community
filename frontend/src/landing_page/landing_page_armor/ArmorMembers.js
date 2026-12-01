@@ -75,7 +75,7 @@ function ArmorMembers() {
       <SEO
         title="Members"
         description="Browse and connect with AI builders, researchers, founders, and operators across the Anote community."
-        path="/community/members"
+        path="/members"
       />
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 space-y-4 sm:space-y-0">
         <h1 className="text-3xl font-bold text-white">Community Members</h1>

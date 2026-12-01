@@ -194,7 +194,7 @@
 
 import AIDayVideo from "../AIDayVideo";
 import "../../landing_page_styles/Agenda.css";
-import SEO from "../../../util/SEO";
+import SEO, { COMMUNITY_URL } from "../../../util/SEO";
 
 function AIDayFall2025() {
     var agendaItems = [
@@ -264,7 +264,7 @@ function AIDayFall2025() {
           "location": { "@type": "Place", "name": "Cornell Tech, New York, NY" },
           "organizer": { "@type": "Organization", "name": "Anote AI", "url": "https://anote.ai" },
           "description": "Anote's Cornell Tech and Break Through AI Talks on fine-tuning LLMs and multimodal AI systems.",
-          "url": "https://community.anote.ai/aidayfall2025"
+          "url": `${COMMUNITY_URL}/aidayfall2025`
         }}
       />
       <div className="pt-10">

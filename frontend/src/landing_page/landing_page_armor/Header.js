@@ -5,7 +5,7 @@ const Header = ({ onScrollTo }) => {
     <header className="bg-gray-900 pt-5 shadow-lg">
       <div className="mx-auto px-4 text-center">
         <img
-          src="/launch_assets/ArmorNew.png" // Replace with actual logo path
+          src={process.env.PUBLIC_URL + "/launch_assets/ArmorNew.png"} // Replace with actual logo path
           alt="Armor Institute Logo"
           className="mx-auto mb-4"
         />

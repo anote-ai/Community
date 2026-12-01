@@ -967,7 +967,7 @@ function ArmorContent() {
       <SEO
         title="Content"
         description="Read blogs, explore decks, and watch demos from community experts and contributors."
-        path="/community/content"
+        path="/content"
       />
       <h1 className="text-white text-4xl font-bold mb-10 text-center">
         Armor Video Library
