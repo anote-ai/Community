@@ -123,11 +123,15 @@ without a code change, via the GitHub Actions UI:
 The deploy workflow builds the React app twice:
 
 1. `PUBLIC_URL=/community` → synced to `s3://$BUCKET/community/` (served at
-   `anote.ai/community/`). `$BUCKET` is the `PATH_ROUTING_S3_BUCKET` variable
-   if set, else the `S3_BUCKET_FRONTEND` secret. If the
+   `anote.ai/community/`). `$BUCKET` is the `PATH_ROUTING_S3_BUCKET` variable,
+   default `anote-frontend-landing-page` (the anote.ai bucket). AWS access is
+   via GitHub OIDC with the shared deploy role: repository secret
+   `AWS_ROLE_ARN`, whose trust policy must allow
+   `repo:anote-ai@215381724/Community@1065272497:*` (access-key secrets are
+   still accepted as a fallback). If the
    `PATH_ROUTING_CLOUDFRONT_DISTRIBUTION_ID` variable is set, `/community/*` is
    invalidated on the anote.ai distribution.
-2. While the `LEGACY_SUBDOMAIN_DEPLOY` variable is not `false`, a root build is
+2. If the `S3_BUCKET_FRONTEND` secret is set and `LEGACY_SUBDOMAIN_DEPLOY` is not `false`, a root build is
    synced to the bucket root for `community.anote.ai` (excluding the
    `community/` prefix) and its distribution is invalidated. Set the variable
    to `false` once `community.anote.ai` redirects.
