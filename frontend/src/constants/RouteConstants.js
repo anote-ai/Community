@@ -65,7 +65,8 @@ export const agentsPath = "/agents";
 export const languagesPath = "/languages";
 export const panaceaPath = "/panacea";
 export const paleBlueDotPath = "/palebluedot";
-export const eventsPath = "/events";
+// Legacy event archive. "/events" is the community portal's events page.
+export const eventsPath = "/past-events";
 export const registrationPath = "/aidaysummit2025";
 export const aiDayStartupsDemosPath = "/aidaystartupdemos";
 export const mindstoneAugustPath = "/aimeetupaugust";
@@ -120,7 +121,12 @@ export const jan2026Path = "/jan2026";
 export const feb2026Path = "/feb2026";
 
 // ── COMMUNITY BASE ───────────────────────────────────────────────
-export const communityBase        = "/community";
+// The app is served from anote.ai/community/ (router basename = PUBLIC_URL),
+// so portal pages sit at the app root: anote.ai/community/events, not
+// anote.ai/community/community/events. Old /community/* links are redirected
+// by LegacyCommunityRedirect in LandingPage.js.
+export const legacyCommunityBase  = "/community";
+export const communityBase        = "";
 
 // pages
 export const communityHomePath    = `${communityBase}/home`;          // index

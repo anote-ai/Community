@@ -65,7 +65,7 @@ export default function ArmorReferrals() {
       <SEO
         title="Job Referrals"
         description="Get warm introductions to recruiters, hiring teams, and AI organizations."
-        path="/community/referrals"
+        path="/referrals"
       />
       {/* Header & Search */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 space-y-4 sm:space-y-0">

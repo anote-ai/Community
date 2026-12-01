@@ -13,7 +13,7 @@ function Banner({ open }) {
         {/* <a
           onClick={() => {
             // window.open("https://form.jotform.com/233498501418055", "_blank");
-            window.location.href = window.location.origin + "/panacea";
+            window.location.href = window.location.origin + process.env.PUBLIC_URL + "/panacea";
           }}
           className="text-white text-xs md:text-sm lg:text-base lg:font-medium m-0"
           style={{ cursor: "pointer" }}
@@ -24,7 +24,7 @@ function Banner({ open }) {
           className="text-[#defe47] text-xs md:text-sm lg:text-base ml-4 hover:underline cursor-pointer"
           onClick={() => {
             // window.open(window.location["origin"] + "/panacea");
-            window.location.href = window.location.origin + "/panacea";
+            window.location.href = window.location.origin + process.env.PUBLIC_URL + "/panacea";
           }}
         >
           Watch Now
@@ -36,7 +36,7 @@ function Banner({ open }) {
                 {/* <a
           onClick={() => {
             // window.open("https://form.jotform.com/233498501418055", "_blank");
-            window.location.href = window.location.origin + "/events";
+            window.location.href = window.location.origin + process.env.PUBLIC_URL + "/events";
             // window.location.assign("https://anote.ai/events");
           }}
           className="text-white text-xs md:text-sm lg:text-base lg:font-medium m-0"
@@ -49,7 +49,7 @@ function Banner({ open }) {
           onClick={() => {
             // window.open(window.location["origin"] + "/panacea");
 
-            window.location.href = window.location.origin + "/events";
+            window.location.href = window.location.origin + process.env.PUBLIC_URL + "/events";
           }}
         >
           Register Here
@@ -61,7 +61,7 @@ function Banner({ open }) {
                         {/* <a
           onClick={() => {
             // window.open("https://form.jotform.com/233498501418055", "_blank");
-            window.location.href = window.location.origin + "/aidaysummit2025";
+            window.location.href = window.location.origin + process.env.PUBLIC_URL + "/aidaysummit2025";
             // window.location.assign("https://anote.ai/events");
           }}
           className="text-white text-xs md:text-sm lg:text-base lg:font-medium m-0"
@@ -75,7 +75,7 @@ function Banner({ open }) {
           onClick={() => {
             // window.open(window.location["origin"] + "/panacea");
 
-            window.location.href = window.location.origin + "/aidaysummit2025";
+            window.location.href = window.location.origin + process.env.PUBLIC_URL + "/aidaysummit2025";
           }}
         >
           Register Here
@@ -87,7 +87,7 @@ function Banner({ open }) {
         {/* <a
           onClick={() => {
             // window.open("https://form.jotform.com/233498501418055", "_blank");
-            window.location.href = window.location.origin + "/aidaysummit2025";
+            window.location.href = window.location.origin + process.env.PUBLIC_URL + "/aidaysummit2025";
             // window.location.assign("https://anote.ai/events");
           }}
           className="text-white text-xs md:text-sm lg:text-base lg:font-medium m-0"
@@ -99,7 +99,7 @@ function Banner({ open }) {
           className="text-[#defe47] text-xs md:text-sm lg:text-base ml-4 hover:underline cursor-pointer"
           onClick={() => {
             // window.open(window.location["origin"] + "/panacea");
-            window.location.href = window.location.origin + "/aidaysummit2025";
+            window.location.href = window.location.origin + process.env.PUBLIC_URL + "/aidaysummit2025";
           }}
         >
           Watch Now!

@@ -4,8 +4,10 @@ import storage from 'redux-persist/lib/storage';
 import { persistReducer, persistStore } from 'redux-persist';
 import { checkAndUpdateSchema } from './schema';
 
+// All Anote sites share the anote.ai origin (and so localStorage); keep this
+// app's persisted state under its own key.
 const persistConfig = {
-    key: 'root',
+    key: 'community',
     storage,
 };
 
@@ -21,6 +23,6 @@ export const store = configureStore({
 const initialSchema = {
   };
 
-checkAndUpdateSchema(initialSchema, store);
+checkAndUpdateSchema(initialSchema, store, 'community:schemaHash');
 
 export const persistor = persistStore(store);

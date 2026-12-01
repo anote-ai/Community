@@ -1,22 +1,22 @@
 const preferredPartners = [
-    { name: "CIBC", logo: "/aiday_logos/CIBCnew.png" },
-    { name: "AI Camp", logo: "/aiday_logos/AICampnew.png" },
-    { name: "Mindstone", logo: "/aiday_logos/Mindstone.png" },
-    { name: "MLOps Community", logo: "/aiday_logos/MLOps.png" },
-    { name: "Cornell Tech", logo: "/aiday_logos/CornellTech.png" },
-    { name: "Break Through Tech", logo: "/aiday_logos/BTT.png" },
-    { name: "Columbia Devfest", logo: "/aiday_logos/Columbianewer.png" },
-    { name: "Digestible AI", logo: "/aiday_logos/DigestibleAInew.png" },
+    { name: "CIBC", logo: (process.env.PUBLIC_URL + "/aiday_logos/CIBCnew.png") },
+    { name: "AI Camp", logo: (process.env.PUBLIC_URL + "/aiday_logos/AICampnew.png") },
+    { name: "Mindstone", logo: (process.env.PUBLIC_URL + "/aiday_logos/Mindstone.png") },
+    { name: "MLOps Community", logo: (process.env.PUBLIC_URL + "/aiday_logos/MLOps.png") },
+    { name: "Cornell Tech", logo: (process.env.PUBLIC_URL + "/aiday_logos/CornellTech.png") },
+    { name: "Break Through Tech", logo: (process.env.PUBLIC_URL + "/aiday_logos/BTT.png") },
+    { name: "Columbia Devfest", logo: (process.env.PUBLIC_URL + "/aiday_logos/Columbianewer.png") },
+    { name: "Digestible AI", logo: (process.env.PUBLIC_URL + "/aiday_logos/DigestibleAInew.png") },
   ];
 
   const otherPartners = [
-    // { name: "Cornell Tech", logo: "/aiday_logos/CornellTech.png" },
-    // { name: "Cerebral Valley", logo: "/aiday_logos/CerebralValleylogo.png" },
-    // { name: "MLOps Community", logo: "/aiday_logos/mlops.png" },
-    // { name: "Break Through Tech", logo: "/aiday_logos/BTT.png" },
-    // { name: "Columbia Devfest", logo: "/aiday_logos/Columbianewer.png" },
-    // { name: "Digestible AI", logo: "/aiday_logos/DigestibleAInew.png" },
-    // { name: "AI Furnace", logo: "/aiday_logos/AIFurnace.png" },
+    // { name: "Cornell Tech", logo: (process.env.PUBLIC_URL + "/aiday_logos/CornellTech.png") },
+    // { name: "Cerebral Valley", logo: (process.env.PUBLIC_URL + "/aiday_logos/CerebralValleylogo.png") },
+    // { name: "MLOps Community", logo: (process.env.PUBLIC_URL + "/aiday_logos/mlops.png") },
+    // { name: "Break Through Tech", logo: (process.env.PUBLIC_URL + "/aiday_logos/BTT.png") },
+    // { name: "Columbia Devfest", logo: (process.env.PUBLIC_URL + "/aiday_logos/Columbianewer.png") },
+    // { name: "Digestible AI", logo: (process.env.PUBLIC_URL + "/aiday_logos/DigestibleAInew.png") },
+    // { name: "AI Furnace", logo: (process.env.PUBLIC_URL + "/aiday_logos/AIFurnace.png") },
   ];
 
   function AIDaySummit2025PartnerLogos() {

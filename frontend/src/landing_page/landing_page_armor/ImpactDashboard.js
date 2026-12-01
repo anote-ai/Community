@@ -99,7 +99,7 @@ export default function ImpactDashboard() {
     ...STATIC_STATS,
   ];
 
-  const shareText = `Join ${memberCount}+ AI builders at the Anote AI Community — ${eventCount}+ events hosted across 30+ cities. community.anote.ai`;
+  const shareText = `Join ${memberCount}+ AI builders at the Anote AI Community — ${eventCount}+ events hosted across 30+ cities. anote.ai/community`;
 
   return (
     <section ref={ref} className="max-w-7xl mx-auto px-6 pt-12 sm:pt-16">
@@ -125,7 +125,7 @@ export default function ImpactDashboard() {
             Share on X
           </a>
           <a
-            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent("https://community.anote.ai")}&summary=${encodeURIComponent(shareText)}`}
+            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent("https://anote.ai/community/")}&summary=${encodeURIComponent(shareText)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="px-4 py-2 rounded-full border border-white/10 bg-white/5 text-sm text-gray-300 hover:bg-white/10 transition"

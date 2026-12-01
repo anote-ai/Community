@@ -68,7 +68,7 @@ function sendReminders() {
         `We look forward to seeing you!`,
         "",
         "— Anote AI Community",
-        "community.anote.ai",
+        "https://anote.ai/community",
       ].join("\n");
 
       GmailApp.sendEmail(email, subject, body);

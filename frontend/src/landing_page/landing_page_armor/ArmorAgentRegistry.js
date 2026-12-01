@@ -10,7 +10,7 @@ function ArmorAgentRegistry() {
 
   const agents = [
     {
-    image: "/images/one-pager_builder_agent.png",
+    image: (process.env.PUBLIC_URL + "/images/one-pager_builder_agent.png"),
     title: "One-Pager Builder Agent",
     subtitle: "Create a GTM-ready sales sheet in minutes",
     description: "Input your product description, key features, and audience. This agent auto-generates a slick, well-formatted one-pager for sales or fundraising—editable in Google Docs or Canva.",
@@ -25,7 +25,7 @@ function ArmorAgentRegistry() {
     category: "Creator"
   },
   {
-    image: "/images/meeting-to-newsletter_generator.png",
+    image: (process.env.PUBLIC_URL + "/images/meeting-to-newsletter_generator.png"),
     title: "Meeting-to-Newsletter Generator",
     subtitle: "Turn Zoom notes into a polished update for your audience",
     description: "Upload transcripts or notes. Agent structures into blog, memo, or newsletter. Ideal for content creators.",
@@ -40,7 +40,7 @@ function ArmorAgentRegistry() {
     category: "Creator"
   },
   {
-    image: "/images/smart_newsletter_engine.png",
+    image: (process.env.PUBLIC_URL + "/images/smart_newsletter_engine.png"),
     title: "Smart Newsletter Engine",
     subtitle: "Personalized newsletters tailored to each account",
     description: "Dynamically personalizes newsletters based on reader’s company or behavior. Integrates with HubSpot, Mailchimp.",
@@ -54,7 +54,7 @@ function ArmorAgentRegistry() {
     category: "Creator"
   },
   {
-    image: "/images/zoom_background_generator.png",
+    image: (process.env.PUBLIC_URL + "/images/zoom_background_generator.png"),
     title: "Zoom Background Generator",
     subtitle: "Make a custom AI-generated Zoom background to match your vibe",
     description: "Choose a theme and get a downloadable, stylized background.",
@@ -69,7 +69,7 @@ function ArmorAgentRegistry() {
     category: "Creator"
   },
   {
-    image: "/images/deck_designer_agent.png",
+    image: (process.env.PUBLIC_URL + "/images/deck_designer_agent.png"),
     title: "Deck Designer Agent",
     subtitle: "Pitch-ready slides from a prompt",
     description: "Input your pitch or topic, and the agent generates a full presentation deck with visuals, talking points, and speaker notes.",
@@ -84,7 +84,7 @@ function ArmorAgentRegistry() {
     category: "Creator"
   },
   {
-    image: "/images/ad_copy_brainstormer.png",
+    image: (process.env.PUBLIC_URL + "/images/ad_copy_brainstormer.png"),
     title: "Ad Copy Brainstormer",
     subtitle: "Fresh ad angles in seconds",
     description: "Provide product and audience; receive multiple ad variants in different tones (funny, urgent, premium, etc).",
@@ -99,7 +99,7 @@ function ArmorAgentRegistry() {
     category: "Creator"
   },
   {
-    image: "/images/blog_post_outline_generator.png",
+    image: (process.env.PUBLIC_URL + "/images/blog_post_outline_generator.png"),
     title: "Blog Post Outline Generator",
     subtitle: "From headline to structured article in seconds",
     description: "Enter your topic or headline, and the agent generates a coherent outline with headers, word counts, and internal link suggestions.",
@@ -114,7 +114,7 @@ function ArmorAgentRegistry() {
     category: "Creator"
   },
   {
-    image: "/images/infographic_builder.png",
+    image: (process.env.PUBLIC_URL + "/images/infographic_builder.png"),
     title: "Infographic Builder",
     subtitle: "Data‑driven visuals without a designer",
     description: "Upload data or pick a template; the agent crafts a polished infographic with charts, icons, and captions.",
@@ -129,7 +129,7 @@ function ArmorAgentRegistry() {
     category: "Creator"
   },
   {
-    image: "/images/social_media_carousel_designer.png",
+    image: (process.env.PUBLIC_URL + "/images/social_media_carousel_designer.png"),
     title: "Social Media Carousel Designer",
     subtitle: "Scroll‑stopping multi‑slide posts in one go",
     description: "Input message and platform; agent designs a 3‑5 slide carousel with copy, layout, and visual prompts.",
@@ -144,7 +144,7 @@ function ArmorAgentRegistry() {
     category: "Creator"
   },
   {
-    image: "/images/tiktok_script_writer.png",
+    image: (process.env.PUBLIC_URL + "/images/tiktok_script_writer.png"),
     title: "TikTok Script Writer",
     subtitle: "Create engaging short-form scripts instantly",
     description: "Provide your content idea and audience; agent returns a 15–60 second hook‑based script.",
@@ -159,7 +159,7 @@ function ArmorAgentRegistry() {
     category: "Creator"
   },
   {
-    image: "/images/competitor_pricing_monitor.png",
+    image: (process.env.PUBLIC_URL + "/images/competitor_pricing_monitor.png"),
     title: "Competitor Pricing Monitor",
     subtitle: "Monitor and analyze competitor pricing changes",
     description: "Track changes in competitor pricing, promotions, and product strategies.",
@@ -174,7 +174,7 @@ function ArmorAgentRegistry() {
     category: "Analyze"
   },
   {
-    image: "/images/market_trend_analyzer.png",
+    image: (process.env.PUBLIC_URL + "/images/market_trend_analyzer.png"),
     title: "Market Trend Analyzer",
     subtitle: "Detect emerging market trends",
     description: "Aggregate news, social signals, and research to identify emerging industry shifts.",
@@ -189,7 +189,7 @@ function ArmorAgentRegistry() {
     category: "Analyze"
   },
   {
-    image: "/images/financial_report_summarizer.png",
+    image: (process.env.PUBLIC_URL + "/images/financial_report_summarizer.png"),
     title: "Financial Report Summarizer",
     subtitle: "Summarize financial performance reports",
     description: "Extract KPIs, management commentary, and risk factors from company filings.",
@@ -204,7 +204,7 @@ function ArmorAgentRegistry() {
     category: "Analyze"
   },
   {
-    image: "/images/product_feedback_summarizer.png",
+    image: (process.env.PUBLIC_URL + "/images/product_feedback_summarizer.png"),
     title: "Product Feedback Summarizer",
     subtitle: "Summarize customer reviews and feedback",
     description: "Extract common themes, sentiment, and feature requests from feedback data.",
@@ -219,7 +219,7 @@ function ArmorAgentRegistry() {
     category: "Analyze"
   },
   {
-    image: "/images/seo_keyword_expander.png",
+    image: (process.env.PUBLIC_URL + "/images/seo_keyword_expander.png"),
     title: "SEO Keyword Expander",
     subtitle: "Expand search keyword coverage",
     description: "Suggest long-tail keywords, search volume estimates, and ranking difficulty.",
@@ -234,7 +234,7 @@ function ArmorAgentRegistry() {
     category: "Analyze"
   },
   {
-    image: "/images/upreach.png",
+    image: (process.env.PUBLIC_URL + "/images/upreach.png"),
     title: "Upreach",
     subtitle: "AI-powered email marketing and outreach automation",
     description: "Upreach is an advanced email marketing agent designed to streamline outreach and optimize email campaigns with AI-driven insights.",
@@ -249,7 +249,7 @@ function ArmorAgentRegistry() {
     category: "Productivity"
   },
   {
-    image: "/images/autolabel.png",
+    image: (process.env.PUBLIC_URL + "/images/autolabel.png"),
     title: "AutoLabel",
     subtitle: "AI-powered data labeling for machine learning datasets",
     description: "AutoLabel provides accurate and efficient annotation for large-scale image, text, and entity extraction datasets, supporting multiple annotation formats with integrated quality control.",
@@ -264,7 +264,7 @@ function ArmorAgentRegistry() {
     category: "Analyze"
   },
   {
-    image: "/images/ai-rfp.png",
+    image: (process.env.PUBLIC_URL + "/images/ai-rfp.png"),
     title: "AI-RFP",
     subtitle: "Grant writing and RFP proposal drafting agent",
     description: "AI-RFP assists with grant writing and proposal drafting, automatically generating high-quality drafts and analyzing funding opportunities for compliance and fit.",
@@ -279,7 +279,7 @@ function ArmorAgentRegistry() {
     category: "Productivity"
   },
   {
-    image: "/images/autocode.png",
+    image: (process.env.PUBLIC_URL + "/images/autocode.png"),
     title: "Autocode",
     subtitle: "Autonomous AI software engineer for coding tasks",
     description: "Autocode automatically generates code, reviews pull requests, detects bugs, and suggests optimizations for software projects with minimal human intervention.",
@@ -294,7 +294,7 @@ function ArmorAgentRegistry() {
     category: "Code"
   },
   {
-    image: "/images/financial_chatbot.png",
+    image: (process.env.PUBLIC_URL + "/images/financial_chatbot.png"),
     title: "Financial Chatbot",
     subtitle: "AI-powered financial analysis and reporting agent",
     description: "The Financial Chatbot delivers real-time financial insights, analyzes market data, and generates customizable dashboards to support decision-making.",
@@ -309,7 +309,7 @@ function ArmorAgentRegistry() {
     category: "Analyze"
   },
   {
-    image: "/images/autonews.png",
+    image: (process.env.PUBLIC_URL + "/images/autonews.png"),
     title: "AutoNews",
     subtitle: "AI newsletter and content curation agent",
     description: "AutoNews curates trending content from multiple sources, summarizes key insights, and automatically compiles personalized newsletters for distribution.",
@@ -324,7 +324,7 @@ function ArmorAgentRegistry() {
     category: "Creator"
   },
    {
-     "image": "/images/job_description_optimizer.png",
+     "image": (process.env.PUBLIC_URL + "/images/job_description_optimizer.png"),
      "title": "Job Description Optimizer",
      "subtitle": "Attract better talent with smarter listings",
      "description": "Paste your draft JD or hiring goals. This agent rewrites for clarity, inclusiveness, and keyword optimization. Includes market compensation suggestions.",
@@ -339,7 +339,7 @@ function ArmorAgentRegistry() {
      "category": "Education"
    },
    {
-     "image": "/images/course_curriculum_designer.png",
+     "image": (process.env.PUBLIC_URL + "/images/course_curriculum_designer.png"),
      "title": "Course Curriculum Designer",
      "subtitle": "Build a multi-week learning plan from a topic",
      "description": "Enter a skill (e.g. SQL, branding, finance for PMs), and agent returns modules, learning objectives, weekly assignments, and suggested resources.",
@@ -354,7 +354,7 @@ function ArmorAgentRegistry() {
      "category": "Education"
    },
    {
-     "image": "/images/instant_icp_analyzer.png",
+     "image": (process.env.PUBLIC_URL + "/images/instant_icp_analyzer.png"),
      "title": "Instant ICP Analyzer",
      "subtitle": "Find your Ideal Customer Profile based on your website or product",
      "description": "Enter a website, get sectors, firmographics, and contact list suggestions.",
@@ -369,7 +369,7 @@ function ArmorAgentRegistry() {
      "category": "Analyze"
    },
    {
-     "image": "/images/icp_contact_finder.png",
+     "image": (process.env.PUBLIC_URL + "/images/icp_contact_finder.png"),
      "title": "ICP Contact Finder",
      "subtitle": "Instantly generate leads that match your ideal customer profile",
      "description": "Auto-generates up to 500 verified leads based on your product or company. Filters by role, industry, etc.",
@@ -384,7 +384,7 @@ function ArmorAgentRegistry() {
      "category": "Analyze"
    },
    {
-     "image": "/images/linkedin_job_hunter_pro.png",
+     "image": (process.env.PUBLIC_URL + "/images/linkedin_job_hunter_pro.png"),
      "title": "LinkedIn Job Hunter Pro",
      "subtitle": "Match your profile to jobs and message recruiters in one click",
      "description": "Connect LinkedIn, scrape jobs, tailor DMs, and optimize your profile.",
@@ -399,7 +399,7 @@ function ArmorAgentRegistry() {
      "category": "Analyze"
    },
    {
-     "image": "/images/interview_question_generator.png",
+     "image": (process.env.PUBLIC_URL + "/images/interview_question_generator.png"),
      "title": "Interview Question Generator",
      "subtitle": "Generate tailored interview questions for any role",
      "description": "Input role and seniority, get behavioral, technical, and culture-fit questions with scoring rubrics.",
@@ -414,7 +414,7 @@ function ArmorAgentRegistry() {
      "category": "Education"
    },
    {
-     "image": "/images/learning_style_analyzer.png",
+     "image": (process.env.PUBLIC_URL + "/images/learning_style_analyzer.png"),
      "title": "Learning Style Analyzer",
      "subtitle": "Identify your preferred learning style and study tips",
      "description": "Take a quick quiz; agent provides personalized advice and resource suggestions based on style (visual, auditory, kinesthetic).",
@@ -429,7 +429,7 @@ function ArmorAgentRegistry() {
      "category": "Education"
    },
    {
-     "image": "/images/expense_categorization_agent.png",
+     "image": (process.env.PUBLIC_URL + "/images/expense_categorization_agent.png"),
      "title": "Expense Categorization Agent",
      "subtitle": "Automatically categorize business expenses from receipts",
      "description": "Upload receipts or expense data; agent classifies and summarizes for accounting.",
@@ -444,7 +444,7 @@ function ArmorAgentRegistry() {
      "category": "Analyze"
    },
    {
-     "image": "/images/contract_clause_highlighter.png",
+     "image": (process.env.PUBLIC_URL + "/images/contract_clause_highlighter.png"),
      "title": "Contract Clause Highlighter",
      "subtitle": "Identify key clauses and risks in contracts instantly",
      "description": "Upload contracts; agent highlights terms like termination, indemnity, exclusivity, and risk areas.",
@@ -459,7 +459,7 @@ function ArmorAgentRegistry() {
      "category": "Analyze"
    },
    {
-     "image": "/images/email_response_suggestion_agent.png",
+     "image": (process.env.PUBLIC_URL + "/images/email_response_suggestion_agent.png"),
      "title": "Email Response Suggestion Agent",
      "subtitle": "Get quick, contextual replies for your inbox",
      "description": "Analyzes email thread and suggests reply drafts tailored to tone and urgency.",
@@ -474,7 +474,7 @@ function ArmorAgentRegistry() {
      "category": "Automate"
    },
    {
-     "image": "/images/calendar_scheduling_agent.png",
+     "image": (process.env.PUBLIC_URL + "/images/calendar_scheduling_agent.png"),
      "title": "Calendar Scheduling Agent",
      "subtitle": "Automate meeting scheduling with smart availability matching",
      "description": "Syncs calendars, proposes optimal slots, and sends invites with customizable messages.",
@@ -489,7 +489,7 @@ function ArmorAgentRegistry() {
      "category": "Automate"
    },
    {
-     "image": "/images/invoice_generation_agent.png",
+     "image": (process.env.PUBLIC_URL + "/images/invoice_generation_agent.png"),
      "title": "Invoice Generation Agent",
      "subtitle": "Create and send invoices automatically",
      "description": "Generate invoices based on contracts or sales data, customize templates, and send reminders.",
@@ -504,7 +504,7 @@ function ArmorAgentRegistry() {
      "category": "Automate"
    },
    {
-     "image": "/images/social_media_posting_scheduler.png",
+     "image": (process.env.PUBLIC_URL + "/images/social_media_posting_scheduler.png"),
      "title": "Social Media Posting Scheduler",
      "subtitle": "Plan and automate social posts across platforms",
      "description": "Draft posts or upload media, schedule publishing, and track engagement metrics.",
@@ -519,7 +519,7 @@ function ArmorAgentRegistry() {
      "category": "Automate"
    },
    {
-     "image": "/images/customer_onboarding_workflow_agent.png",
+     "image": (process.env.PUBLIC_URL + "/images/customer_onboarding_workflow_agent.png"),
      "title": "Customer Onboarding Workflow Agent",
      "subtitle": "Automate onboarding emails and task sequences",
      "description": "Create personalized onboarding flows triggered by customer actions or milestones.",
@@ -534,7 +534,7 @@ function ArmorAgentRegistry() {
      "category": "Automate"
    },
    {
-     "image": "/images/document_translation_agent.png",
+     "image": (process.env.PUBLIC_URL + "/images/document_translation_agent.png"),
      "title": "Document Translation Agent",
      "subtitle": "Translate documents instantly with high accuracy",
      "description": "Supports multiple languages with formatting preserved.",
@@ -549,7 +549,7 @@ function ArmorAgentRegistry() {
      "category": "Automate"
    },
    {
-     "image": "/images/meeting_minute_taker.png",
+     "image": (process.env.PUBLIC_URL + "/images/meeting_minute_taker.png"),
      "title": "Meeting Minute Taker",
      "subtitle": "Automatically generate meeting minutes from recordings",
      "description": "Upload audio/video, get a summarized transcript with action items and decisions highlighted.",
@@ -564,7 +564,7 @@ function ArmorAgentRegistry() {
      "category": "Automate"
    },
    {
-     "image": "/images/travel_itinerary_planner.png",
+     "image": (process.env.PUBLIC_URL + "/images/travel_itinerary_planner.png"),
      "title": "Travel Itinerary Planner",
      "subtitle": "Create detailed travel plans with attractions, hotels, and restaurants",
      "description": "Enter destination and dates; agent suggests optimized day-wise itineraries with booking links.",
@@ -579,7 +579,7 @@ function ArmorAgentRegistry() {
      "category": "Automate"
    },
    {
-     "image": "/images/regex_pattern_builder.png",
+     "image": (process.env.PUBLIC_URL + "/images/regex_pattern_builder.png"),
      "title": "Regex Pattern Builder",
      "subtitle": "Complex regular expressions without the headache",
      "description": "Describe the text pattern you want to match, and the agent generates, tests, and explains the regex.",
@@ -594,7 +594,7 @@ function ArmorAgentRegistry() {
      "category": "Code"
    },
    {
-     "image": "/images/code_docstring_writer.png",
+     "image": (process.env.PUBLIC_URL + "/images/code_docstring_writer.png"),
      "title": "Code Docstring Writer",
      "subtitle": "Generate helpful comments for your codebase",
      "description": "Paste a code snippet, and this agent writes clear docstrings, type hints, and parameter descriptions.",
@@ -609,7 +609,7 @@ function ArmorAgentRegistry() {
      "category": "Code"
    },
    {
-     "image": "/images/bug_fix_suggestion_bot.png",
+     "image": (process.env.PUBLIC_URL + "/images/bug_fix_suggestion_bot.png"),
      "title": "Bug Fix Suggestion Bot",
      "subtitle": "Quickly find and fix bugs with AI guidance",
      "description": "Paste your error message or problematic code snippet, and the agent analyzes, suggests fixes, and explains the root cause.",
@@ -624,7 +624,7 @@ function ArmorAgentRegistry() {
      "category": "Code"
    },
    {
-     "image": "/images/code_refactoring_assistant.png",
+     "image": (process.env.PUBLIC_URL + "/images/code_refactoring_assistant.png"),
      "title": "Code Refactoring Assistant",
      "subtitle": "Clean up your code effortlessly",
      "description": "Upload a code module, and the agent proposes refactoring improvements focusing on readability, performance, and maintainability.",
@@ -639,7 +639,7 @@ function ArmorAgentRegistry() {
      "category": "Code"
    },
    {
-     "image": "/images/api_endpoint_generator.png",
+     "image": (process.env.PUBLIC_URL + "/images/api_endpoint_generator.png"),
      "title": "API Endpoint Generator",
      "subtitle": "Spin up API endpoints with zero boilerplate",
      "description": "Describe your data models and desired endpoints, agent generates FastAPI/Flask/Django REST code complete with validation and docs.",
@@ -654,7 +654,7 @@ function ArmorAgentRegistry() {
      "category": "Code"
    },
    {
-     "image": "/images/unit_test_generator.png",
+     "image": (process.env.PUBLIC_URL + "/images/unit_test_generator.png"),
      "title": "Unit Test Generator",
      "subtitle": "Boost your test coverage without headaches",
      "description": "Provide functions or classes, and the agent generates comprehensive unit tests with edge cases and mocks.",
@@ -669,7 +669,7 @@ function ArmorAgentRegistry() {
      "category": "Code"
    },
    {
-     "image": "/images/auto_follow-up_buddy.png",
+     "image": (process.env.PUBLIC_URL + "/images/auto_follow-up_buddy.png"),
      "title": "Auto Follow-Up Buddy",
      "subtitle": "Never forget to send a follow-up email again",
      "description": "Upload your last email/meeting note, agent drafts follow-up, suggests timing + subject line, integrates with Gmail.",
@@ -683,7 +683,7 @@ function ArmorAgentRegistry() {
      "category": "Productivity"
    },
    {
-     "image": "/images/linkedin_dm_sender.png",
+     "image": (process.env.PUBLIC_URL + "/images/linkedin_dm_sender.png"),
      "title": "LinkedIn DM Sender",
      "subtitle": "Ditch email — connect with leads where they live",
      "description": "Input LinkedIn profiles, agent writes personalized DMs.",
@@ -698,7 +698,7 @@ function ArmorAgentRegistry() {
      "category": "Productivity"
    },
    {
-     "image": "/images/meeting_summarizer_agent.png",
+     "image": (process.env.PUBLIC_URL + "/images/meeting_summarizer_agent.png"),
      "title": "Meeting Summarizer Agent",
      "subtitle": "From chaos to clarity in minutes",
      "description": "Upload meeting recordings or Zoom transcripts, and get clean, action-based summaries with follow-up lists.",
@@ -713,7 +713,7 @@ function ArmorAgentRegistry() {
      "category": "Productivity"
    },
    {
-     "image": "/images/contextual_to-do_generator.png",
+     "image": (process.env.PUBLIC_URL + "/images/contextual_to-do_generator.png"),
      "title": "Contextual To-Do Generator",
      "subtitle": "Turn messy notes into actionable next steps",
      "description": "Paste meeting notes, recordings, or chats. Agent parses and converts into a prioritized task list with owners.",
@@ -728,7 +728,7 @@ function ArmorAgentRegistry() {
      "category": "Productivity"
    },
    {
-     "image": "/images/email_tone_checker.png",
+     "image": (process.env.PUBLIC_URL + "/images/email_tone_checker.png"),
      "title": "Email Tone Checker",
      "subtitle": "Craft emails with the right tone every time",
      "description": "Paste your draft emails, and the agent suggests improvements for tone, politeness, clarity, and conciseness.",
@@ -743,7 +743,7 @@ function ArmorAgentRegistry() {
      "category": "Productivity"
    },
    {
-     "image": "/images/focus_session_planner.png",
+     "image": (process.env.PUBLIC_URL + "/images/focus_session_planner.png"),
      "title": "Focus Session Planner",
      "subtitle": "Maximize productivity with personalized work blocks",
      "description": "Input your tasks and deadlines, and the agent generates optimized focus sessions with breaks following productivity science.",
@@ -758,7 +758,7 @@ function ArmorAgentRegistry() {
      "category": "Productivity"
    },
    {
-     "image": "/images/knowledge_base_summarizer.png",
+     "image": (process.env.PUBLIC_URL + "/images/knowledge_base_summarizer.png"),
      "title": "Knowledge Base Summarizer",
      "subtitle": "Turn documents and manuals into digestible insights",
      "description": "Upload large documents, and the agent produces executive summaries, key points, and FAQs for easy reference.",
@@ -773,7 +773,7 @@ function ArmorAgentRegistry() {
      "category": "Productivity"
    }, // TODO: The ones below still need to be finalized
   {
-    image: "/images/survey_data_interpreter.png",
+    image: (process.env.PUBLIC_URL + "/images/survey_data_interpreter.png"),
     title: "Survey Data Interpreter",
     subtitle: "Extract insights from survey datasets",
     description: "Analyze responses, segment results, and generate actionable reports.",
@@ -788,7 +788,7 @@ function ArmorAgentRegistry() {
     category: "Analyze"
   },
   {
-    image: "/images/performance_analytics_specialist.png",
+    image: (process.env.PUBLIC_URL + "/images/performance_analytics_specialist.png"),
     title: "Performance Analytics Specialist",
     subtitle: "Evaluate business and team KPIs",
     description: "Assess performance against targets, benchmarks, and goals.",
@@ -803,7 +803,7 @@ function ArmorAgentRegistry() {
     category: "Analyze"
   },
   {
-    image: "/images/social_media_metrics_analyzer.png",
+    image: (process.env.PUBLIC_URL + "/images/social_media_metrics_analyzer.png"),
     title: "Social Media Metrics Analyzer",
     subtitle: "Evaluate engagement across social platforms",
     description: "Measure post performance, growth, and campaign effectiveness by channel.",
@@ -818,7 +818,7 @@ function ArmorAgentRegistry() {
     category: "Analyze"
   },
   {
-    image: "/images/website_analytics_evaluator.png",
+    image: (process.env.PUBLIC_URL + "/images/website_analytics_evaluator.png"),
     title: "Website Analytics Evaluator",
     subtitle: "Analyze web traffic patterns",
     description: "Visualize visitor behavior, conversion funnels, and user journey friction.",
@@ -833,7 +833,7 @@ function ArmorAgentRegistry() {
     category: "Analyze"
   },
   {
-    image: "/images/business_intelligence_analyst.png",
+    image: (process.env.PUBLIC_URL + "/images/business_intelligence_analyst.png"),
     title: "Business Intelligence Analyst",
     subtitle: "Aggregate business data into insights",
     description: "Analyze sales, operations, customer and financial data across departments.",
@@ -848,7 +848,7 @@ function ArmorAgentRegistry() {
     category: "Analyze"
   },
      {
-    image: "/images/ab_testing_results_analyst.png",
+    image: (process.env.PUBLIC_URL + "/images/ab_testing_results_analyst.png"),
     title: "A/B Testing Results Analyst",
     subtitle: "Evaluate A/B test outcomes",
     description: "Assess statistical significance and optimization recommendations based on test results.",
@@ -863,7 +863,7 @@ function ArmorAgentRegistry() {
     category: "Analyze"
   },
    {
-     "image": "/images/sales_deal_risk_detector.png",
+     "image": (process.env.PUBLIC_URL + "/images/sales_deal_risk_detector.png"),
      "title": "Sales Deal Risk Detector",
      "subtitle": "Spot red flags in your pipeline early",
      "description": "Analyze CRM data and conversation transcripts to flag deals with low closing probability.",
@@ -878,7 +878,7 @@ function ArmorAgentRegistry() {
      "category": "Analyze"
    },
    {
-     "image": "/images/customer_support_ticket_prioritizer.png",
+     "image": (process.env.PUBLIC_URL + "/images/customer_support_ticket_prioritizer.png"),
      "title": "Customer Support Ticket Prioritizer",
      "subtitle": "Automatically triage and escalate urgent support tickets",
      "description": "Categorizes tickets by severity and topic, highlighting issues needing immediate attention.",
@@ -893,7 +893,7 @@ function ArmorAgentRegistry() {
      "category": "Analyze"
    },
     {
-    image: "/images/blog_post_writer.png",
+    image: (process.env.PUBLIC_URL + "/images/blog_post_writer.png"),
     title: "Blog Post Writer",
     subtitle: "Generate complete SEO-optimized blog posts",
     description: "Produce fully written blog posts tailored to audience, topic, and SEO goals.",
@@ -908,7 +908,7 @@ function ArmorAgentRegistry() {
     category: "Creator"
   },
   {
-    image: "/images/data_trend_analyzer.png",
+    image: (process.env.PUBLIC_URL + "/images/data_trend_analyzer.png"),
     title: "Data Trend Analyzer",
     subtitle: "Analyze trends in time-series data",
     description: "Visualize, compare, and extract insights from performance or operational data over time.",
@@ -923,7 +923,7 @@ function ArmorAgentRegistry() {
     category: "Analyze"
   },
    {
-     "image": "/images/product_naming_wizard.png",
+     "image": (process.env.PUBLIC_URL + "/images/product_naming_wizard.png"),
      "title": "Product Naming Wizard",
      "subtitle": "Catchy, brand‑safe names generated instantly",
      "description": "Provide concept and audience. Agent proposes 10 names with domain availability and trademark risk flags.",
@@ -938,7 +938,7 @@ function ArmorAgentRegistry() {
      "category": "Creator"
    },
    {
-     "image": "/images/brand_voice_style_guide_creator.png",
+     "image": (process.env.PUBLIC_URL + "/images/brand_voice_style_guide_creator.png"),
      "title": "Brand Voice Style Guide Creator",
      "subtitle": "Codify your tone in minutes",
      "description": "Paste content samples or answer a quiz. Agent builds a concise style guide with voice principles and sample phrases.",
@@ -953,7 +953,7 @@ function ArmorAgentRegistry() {
      "category": "Creator"
    },
    {
-     "image": "/images/youtube_title_and_thumbnail_generator.png",
+     "image": (process.env.PUBLIC_URL + "/images/youtube_title_and_thumbnail_generator.png"),
      "title": "YouTube Title + Thumbnail Generator",
      "subtitle": "Boost your click-throughs with compelling visuals",
      "description": "Enter your video topic and tone, and receive 3–5 optimized titles and thumbnail ideas.",
@@ -968,7 +968,7 @@ function ArmorAgentRegistry() {
      "category": "Creator"
    },
    {
-     "image": "/images/e-book_formatter_agent.png",
+     "image": (process.env.PUBLIC_URL + "/images/e-book_formatter_agent.png"),
      "title": "E-book Formatter Agent",
      "subtitle": "Turn long-form writing into beautiful e-books",
      "description": "Upload a Google Doc and get a stylized, mobile-friendly ePub or PDF version.",
@@ -983,7 +983,7 @@ function ArmorAgentRegistry() {
      "category": "Creator"
    },
    {
-     "image": "/images/podcast_episode_packager.png",
+     "image": (process.env.PUBLIC_URL + "/images/podcast_episode_packager.png"),
      "title": "Podcast Episode Packager",
      "subtitle": "Turn a raw podcast into social-ready assets",
      "description": "Upload an audio file and get a summary, title, episode description, social captions, and quote cards.",
@@ -998,7 +998,7 @@ function ArmorAgentRegistry() {
      "category": "Creator"
    },
       {
-     "image": "/images/automated_financial_reporting.png",
+     "image": (process.env.PUBLIC_URL + "/images/automated_financial_reporting.png"),
      "title": "Automated Financial Reporting",
      "subtitle": "Turn financial data into timely reports and dashboards",
      "description": "Agents transform structured financial data into P&L statements, cash flow summaries, and KPI dashboards—automatically shared with stakeholders to enhance visibility and reduce manual effort.",
@@ -1008,7 +1008,7 @@ function ArmorAgentRegistry() {
      "category": "Business"
    },
    {
-     "image": "/images/financial_insights_for_business.png",
+     "image": (process.env.PUBLIC_URL + "/images/financial_insights_for_business.png"),
      "title": "Financial Insights for Business",
      "subtitle": "Track performance of sales, staff, and operations",
      "description": "From restaurants to car dealerships, agents analyze sales trends, staffing performance, and operational metrics to suggest improvements—helping managers make informed decisions.",
@@ -1018,7 +1018,7 @@ function ArmorAgentRegistry() {
      "category": "Business"
    },
    {
-     "image": "/images/invoice_and_payment_workflow.png",
+     "image": (process.env.PUBLIC_URL + "/images/invoice_and_payment_workflow.png"),
      "title": "Invoice and Payment Workflow",
      "subtitle": "Automate invoicing and payment tracking",
      "description": "Agents generate and track invoices from CRM data, alert teams about unpaid invoices, and help integrate billing details with accounting software.",
@@ -1028,7 +1028,7 @@ function ArmorAgentRegistry() {
      "category": "Business"
    },
    {
-     "image": "/images/document_processing_for_finance.png",
+     "image": (process.env.PUBLIC_URL + "/images/document_processing_for_finance.png"),
      "title": "Document Processing for Business",
      "subtitle": "Automate W9/1099 document workflows",
      "description": "Agents extract, validate, and populate data from tax forms to streamline accounting tasks and minimize errors.",
@@ -1038,7 +1038,7 @@ function ArmorAgentRegistry() {
      "category": "Business"
    },
    {
-     "image": "/images/patient_intake_processing.png",
+     "image": (process.env.PUBLIC_URL + "/images/patient_intake_processing.png"),
      "title": "Patient Intake Processing",
      "subtitle": "Summarize patient intake data for care teams",
      "description": "Agents generate structured summaries from patient intake forms to highlight urgent needs and reduce administrative load.",
@@ -1048,7 +1048,7 @@ function ArmorAgentRegistry() {
      "category": "Analyze"
    },
    {
-     "image": "/images/scheduling_and_follow-up_coordination.png",
+     "image": (process.env.PUBLIC_URL + "/images/scheduling_and_follow-up_coordination.png"),
      "title": "Scheduling and Follow-Up Coordination",
      "subtitle": "Reduce no-shows and improve patient retention",
      "description": "Agents automate appointment scheduling, reminders, and post-visit follow-ups—integrating with calendars and EHRs.",
@@ -1058,7 +1058,7 @@ function ArmorAgentRegistry() {
      "category": "Analyze"
    },
    {
-     "image": "/images/insurance_claims_tracker.png",
+     "image": (process.env.PUBLIC_URL + "/images/insurance_claims_tracker.png"),
      "title": "Insurance Claims Tracker",
      "subtitle": "Monitor and report on claims lifecycle",
      "description": "Agents track insurance claims, flag delays, and generate weekly summaries for financial oversight.",
@@ -1068,7 +1068,7 @@ function ArmorAgentRegistry() {
      "category": "Analyze"
    },
    {
-     "image": "/images/time_tracking_for_legal_hours.png",
+     "image": (process.env.PUBLIC_URL + "/images/time_tracking_for_legal_hours.png"),
      "title": "Time Tracking for Business Hours",
      "subtitle": "Auto-log legal activities into billing records",
      "description": "Agents analyze emails and work patterns to populate timesheets—automatically categorized and visualized for billing.",
@@ -1078,7 +1078,7 @@ function ArmorAgentRegistry() {
      "category": "Business"
    },
    {
-     "image": "/images/contract_metadata_extraction.png",
+     "image": (process.env.PUBLIC_URL + "/images/contract_metadata_extraction.png"),
      "title": "Contract Metadata Extraction",
      "subtitle": "Extract key fields from legal agreements",
      "description": "Agents pull effective dates, parties, and renewal terms from contracts to populate legal databases and track obligations.",
@@ -1088,7 +1088,7 @@ function ArmorAgentRegistry() {
      "category": "Business"
    },
    {
-     "image": "/images/emails_of_communications_view_on_case_files.png",
+     "image": (process.env.PUBLIC_URL + "/images/emails_of_communications_view_on_case_files.png"),
      "title": "Emails of Communications View on Case Files",
      "subtitle": "Organize communications by legal case",
      "description": "Agents generate PDF summaries of communications tied to a legal case or person—centralizing correspondence for discovery.",
@@ -1098,7 +1098,7 @@ function ArmorAgentRegistry() {
      "category": "Business"
    },
    {
-     "image": "/images/legal_document_tracker.png",
+     "image": (process.env.PUBLIC_URL + "/images/legal_document_tracker.png"),
      "title": "Business Document Tracker",
      "subtitle": "Track versions, reviews, and deadlines",
      "description": "Agents manage legal document versions, alert stakeholders of pending reviews, and maintain audit logs of revisions.",
@@ -1108,7 +1108,7 @@ function ArmorAgentRegistry() {
      "category": "Business"
    },
    {
-     "image": "/images/nda_and_agreement_workflow.png",
+     "image": (process.env.PUBLIC_URL + "/images/nda_and_agreement_workflow.png"),
      "title": "NDA and Agreement Workflow",
      "subtitle": "Automate NDA distribution and status tracking",
      "description": "Agents send, track, and confirm NDAs—providing alerts on signatures and expirations, with complete audit trails.",
@@ -1118,7 +1118,7 @@ function ArmorAgentRegistry() {
      "category": "Business"
    },
    {
-     "image": "/images/sbir_aggregations_by_company.png",
+     "image": (process.env.PUBLIC_URL + "/images/sbir_aggregations_by_company.png"),
      "title": "SBIR Aggregations by Company",
      "subtitle": "Visualize award trends and proposal activity",
      "description": "Agents generate charts and breakdowns of SBIR award data by company, domain, and award type.",
@@ -1128,7 +1128,7 @@ function ArmorAgentRegistry() {
      "category": "Business"
    },
    {
-     "image": "/images/contract_compliance_and_audit_support.png",
+     "image": (process.env.PUBLIC_URL + "/images/contract_compliance_and_audit_support.png"),
      "title": "Contract Compliance and Audit Support",
      "subtitle": "Track milestones and create audit-ready logs",
      "description": "Agents monitor contract obligations and generate reports to support federal audits and compliance efforts.",
@@ -1138,7 +1138,7 @@ function ArmorAgentRegistry() {
      "category": "Business"
    },
    {
-     "image": "/images/structured_intelligence_reporting.png",
+     "image": (process.env.PUBLIC_URL + "/images/structured_intelligence_reporting.png"),
      "title": "Structured Intelligence Reporting",
      "subtitle": "Generate formatted intelligence reports",
      "description": "Agents convert raw structured data into formatted summaries and dashboards for defense agency analysts.",
@@ -1148,7 +1148,7 @@ function ArmorAgentRegistry() {
      "category": "Business"
    },
    {
-     "image": "/images/supply_chain_oversight_for_defense_contracts.png",
+     "image": (process.env.PUBLIC_URL + "/images/supply_chain_oversight_for_defense_contracts.png"),
      "title": "Supply Chain Oversight for Defense Contracts",
      "subtitle": "Monitor procurement risks and supplier performance",
      "description": "Agents track procurement, flag delays, and report deviations from contract timelines or supplier SLAs.",
@@ -1158,7 +1158,7 @@ function ArmorAgentRegistry() {
      "category": "Business"
    },
    {
-     "image": "/images/cybersecurity_incident_log_management.png",
+     "image": (process.env.PUBLIC_URL + "/images/cybersecurity_incident_log_management.png"),
      "title": "Cybersecurity Incident Log Management",
      "subtitle": "Track and escalate security incidents",
      "description": "Agents consolidate logs, track resolution workflows, and flag unresolved or overdue incidents.",
@@ -1168,7 +1168,7 @@ function ArmorAgentRegistry() {
      "category": "Business"
    },
    {
-     "image": "/images/customer_support_workflow_automation.png",
+     "image": (process.env.PUBLIC_URL + "/images/customer_support_workflow_automation.png"),
      "title": "Customer Support Workflow Automation",
      "subtitle": "Route and summarize support messages",
      "description": "Agents classify incoming messages, route them to the right team, and summarize support trends for reporting.",
@@ -1178,7 +1178,7 @@ function ArmorAgentRegistry() {
      "category": "Automate"
    },
    {
-     "image": "/images/internal_kpi_reporting.png",
+     "image": (process.env.PUBLIC_URL + "/images/internal_kpi_reporting.png"),
      "title": "Internal KPI Reporting",
      "subtitle": "Generate recurring reports from team metrics",
      "description": "Agents collect internal KPIs and distribute reports to stakeholders automatically on a schedule.",
@@ -1188,7 +1188,7 @@ function ArmorAgentRegistry() {
      "category": "Automate"
    },
    {
-     "image": "/images/team_onboarding_assistant.png",
+     "image": (process.env.PUBLIC_URL + "/images/team_onboarding_assistant.png"),
      "title": "Team Onboarding Assistant",
      "subtitle": "Assign onboarding tasks and track progress",
      "description": "Agents send welcome messages, distribute resources, and ensure onboarding milestones are completed.",
@@ -1198,7 +1198,7 @@ function ArmorAgentRegistry() {
      "category": "Automate"
    },
    {
-     "image": "/images/marketing_campaign_tracker.png",
+     "image": (process.env.PUBLIC_URL + "/images/marketing_campaign_tracker.png"),
      "title": "Marketing Campaign Tracker",
      "subtitle": "Monitor, analyze, and improve campaigns",
      "description": "Agents track engagement across channels, surface insights from A/B tests, and generate breakdowns from platforms like Reddit or Google Analytics.",
@@ -1261,7 +1261,7 @@ function ArmorAgentRegistry() {
       <SEO
         title="AI Agents Gallery"
         description="Discover domain-specific community agents built for real workflows and practical use cases."
-        path="/community/agents"
+        path="/agents"
       />
       <h1 className="text-center text-5xl font-extrabold text-white mb-6 tracking-tight">Agent Registry</h1>
 

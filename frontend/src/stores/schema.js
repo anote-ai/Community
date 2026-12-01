@@ -1,16 +1,16 @@
 import { persistStore } from 'redux-persist';
 
-export function checkAndUpdateSchema(initialSchema, store) {
+export function checkAndUpdateSchema(initialSchema, store, storageKey = 'schemaHash') {
     const keysSchema = extractKeys(initialSchema);
     const initialSchemaHash = generateHash(keysSchema);
-    const persistedSchemaHash = localStorage.getItem('schemaHash');
+    const persistedSchemaHash = localStorage.getItem(storageKey);
 
 
     if (initialSchemaHash != persistedSchemaHash) {
         setTimeout(() => {
             persistStore(store).purge();  // uncomment this if you want to reset the state
         }, 0);
-        localStorage.setItem('schemaHash', initialSchemaHash);
+        localStorage.setItem(storageKey, initialSchemaHash);
     }
 }
 

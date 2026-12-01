@@ -10,7 +10,7 @@ const FIELD_DEFS = [
   { name: "endDateTime",   label: "End Date & Time",   type: "datetime-local", required: true },
   { name: "location",      label: "Location",          type: "text",           required: false },
   { name: "imagePath",     label: "Image Path (optional)", type: "text",       required: false,
-    placeholder: "/events_images/worldcup.png" },
+    placeholder: (process.env.PUBLIC_URL + "/events_images/worldcup.png") },
 ];
 
 const EMPTY = Object.fromEntries(FIELD_DEFS.map((f) => [f.name, ""]));

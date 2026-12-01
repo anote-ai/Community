@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import SEO from "../../../util/SEO";
+import SEO, { COMMUNITY_URL } from "../../../util/SEO";
 import EventActions from "../../landing_page_armor/EventActions";
 
 function SummerParty() {
@@ -66,7 +66,7 @@ function SummerParty() {
           location: { "@type": "Place", name: "New York, NY" },
           organizer: { "@type": "Organization", name: "Anote AI", url: "https://anote.ai" },
           description: "Anote's Summer Team Party celebrating the Research Fellowship in New York City.",
-          url: "https://community.anote.ai/summerparty",
+          url: `${COMMUNITY_URL}/summerparty`,
         }}
       />
       <div className="w-screen bg-gray-900 text-white flex flex-col items-center justify-center px-6 py-8">

@@ -19,6 +19,10 @@ jobs:
     name: Deploy Frontend
     runs-on: ubuntu-latest
     environment: ${{ github.event.inputs.environment || 'production' }}
+    env:
+      # Set the repository/environment variable to "false" once
+      # community.anote.ai redirects to anote.ai/community (see README).
+      LEGACY_SUBDOMAIN_DEPLOY: ${{ vars.LEGACY_SUBDOMAIN_DEPLOY || 'true' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,9 +33,24 @@ jobs:
       - name: Install dependencies
         working-directory: frontend
         run: npm ci --legacy-peer-deps
-      - name: Build
+      # Canonical build, served at https://anote.ai/community/ from the
+      # community/ prefix (router basename + asset URLs come from PUBLIC_URL).
+      - name: Build (anote.ai/community)
         working-directory: frontend
         env:
+          PUBLIC_URL: /community
+          REACT_APP_SITE_URL: https://anote.ai/community
+          REACT_APP_BACK_END_HOST: ${{ secrets.REACT_APP_BACK_END_HOST }}
+          REACT_APP_FRONT_END_HOST: ${{ secrets.REACT_APP_FRONT_END_HOST }}
+          CI: false
+        run: npm run build && mv build build-path
+      # Legacy build for the community.anote.ai bucket root, kept up to date
+      # until that hostname is switched to a 301 redirect.
+      - name: Build (legacy community.anote.ai)
+        if: env.LEGACY_SUBDOMAIN_DEPLOY != 'false'
+        working-directory: frontend
+        env:
+          REACT_APP_SITE_URL: https://community.anote.ai
           REACT_APP_BACK_END_HOST: ${{ secrets.REACT_APP_BACK_END_HOST }}
           REACT_APP_FRONT_END_HOST: ${{ secrets.REACT_APP_FRONT_END_HOST }}
           CI: false
@@ -42,18 +61,36 @@ jobs:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ secrets.AWS_REGION || 'us-east-1' }}
-      - name: Deploy to S3
+      - name: Deploy to S3 (anote.ai/community)
+        env:
+          S3_BUCKET: ${{ vars.PATH_ROUTING_S3_BUCKET || secrets.S3_BUCKET_FRONTEND }}
+        run: |
+          # --delete is scoped to the community/ prefix.
+          aws s3 sync frontend/build-path/static "s3://$S3_BUCKET/community/static" --delete \
+            --cache-control "public, max-age=31536000, immutable"
+          aws s3 sync frontend/build-path/ "s3://$S3_BUCKET/community" --delete \
+            --exclude "static/*" --cache-control "no-cache"
+      - name: Invalidate CloudFront (anote.ai/community)
+        if: vars.PATH_ROUTING_CLOUDFRONT_DISTRIBUTION_ID != ''
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.PATH_ROUTING_CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/community" "/community/*"
+      - name: Deploy to S3 (legacy community.anote.ai)
+        if: env.LEGACY_SUBDOMAIN_DEPLOY != 'false'
         env:
           S3_BUCKET: ${{ secrets.S3_BUCKET_FRONTEND }}
         run: |
+          # The community/ prefix belongs to the anote.ai/community deploy above.
           aws s3 sync frontend/build/ s3://$S3_BUCKET --delete \
             --cache-control "public, max-age=31536000, immutable" \
-            --exclude "index.html" --exclude "*.json"
+            --exclude "index.html" --exclude "*.json" --exclude "*.xml" --exclude "community/*"
           aws s3 cp frontend/build/index.html s3://$S3_BUCKET/index.html \
             --cache-control "no-cache, no-store, must-revalidate"
           aws s3 sync frontend/build/ s3://$S3_BUCKET \
-            --exclude "*" --include "*.json" --cache-control "no-cache"
-      - name: Invalidate CloudFront
+            --exclude "*" --include "*.json" --include "*.xml" --cache-control "no-cache"
+      - name: Invalidate CloudFront (legacy community.anote.ai)
+        if: env.LEGACY_SUBDOMAIN_DEPLOY != 'false'
         env:
           CF_DISTRIBUTION: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
         run: |

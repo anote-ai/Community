@@ -58,7 +58,7 @@ const resources = [
   // Anote Docs (Product / SDK)
   {
     name: "Anote Documentation",
-    url: "https://docs.anote.ai",
+    url: "https://anote.ai/docs/",
     type: "Docs",
     icon: "📄",
   },
@@ -70,7 +70,7 @@ export default function ArmorCourses() {
       <SEO
         title="Courses"
         description="Access self-paced learning tracks, open-source tools, and curated technical resources."
-        path="/community/resources"
+        path="/resources"
       />
       <div className="max-w-6xl mx-auto">
         {/* headline ---------------------------------------------------- */}

@@ -27,7 +27,8 @@ jobs:
         run: npm test -- --watchAll=false
         env:
           CI: true
-      - name: Build
+      - name: Build (as deployed, under /community)
         run: npm run build
         env:
+          PUBLIC_URL: /community
           CI: false

@@ -39,13 +39,13 @@ const ArmorGuide = () => (
     </ul>
     <div className="text-left mt-8 pl-4 space-y-4">
   {/* <a
-    href="/armor/cityOrganizer"
+    href={process.env.PUBLIC_URL + "/armor/cityOrganizer"}
     className="block btn-yellow px-6 py-2 rounded-md shadow-md transition-all transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-yellow-300 w-auto mx-auto"
   >
     Apply to Be a City Organizer
   </a> */}
   {/* <a
-    href="/armor/cityOrganizer"
+    href={process.env.PUBLIC_URL + "/armor/cityOrganizer"}
     className="block btn-yellow px-6 py-2 rounded-md shadow-md transition-all transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-yellow-300 w-auto mx-auto"
   >
     Join our slack channel

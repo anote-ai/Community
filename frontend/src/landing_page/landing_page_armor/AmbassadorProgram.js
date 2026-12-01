@@ -50,7 +50,7 @@ export default function AmbassadorProgram() {
       <SEO
         title="Ambassador Program"
         description="Refer members, earn recognition, and unlock exclusive perks as an Anote community ambassador."
-        path="/community/ambassador"
+        path="/ambassador"
       />
       {/* Background glows */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
