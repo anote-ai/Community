@@ -16,6 +16,10 @@ on:
         type: choice
         options: [production, staging]
 
+permissions:
+  id-token: write   # OIDC to AWS (same role as Anote-Landing-Page / Anote-Documentation)
+  contents: read
+
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: false
@@ -33,6 +37,13 @@ jobs:
       # Set the repository/environment variable to "false" once
       # community.anote.ai redirects to anote.ai/community (see README).
       LEGACY_SUBDOMAIN_DEPLOY: ${{ vars.LEGACY_SUBDOMAIN_DEPLOY || 'true' }}
+      # anote.ai/community is served from the community/ prefix of the
+      # landing-page bucket (same bucket and CloudFront distribution as anote.ai).
+      PATH_ROUTING_S3_BUCKET: ${{ vars.PATH_ROUTING_S3_BUCKET || 'anote-frontend-landing-page' }}
+      HAS_ROLE: ${{ secrets.AWS_ROLE_ARN != '' }}
+      HAS_KEYS: ${{ secrets.AWS_ACCESS_KEY_ID != '' }}
+      HAS_LEGACY_BUCKET: ${{ secrets.S3_BUCKET_FRONTEND != '' }}
+      HAS_LEGACY_CF: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,7 +71,7 @@ jobs:
       # Legacy build for the community.anote.ai bucket root, kept up to date
       # until that hostname is switched to a 301 redirect.
       - name: Build (legacy community.anote.ai)
-        if: env.LEGACY_SUBDOMAIN_DEPLOY != 'false'
+        if: env.LEGACY_SUBDOMAIN_DEPLOY != 'false' && env.HAS_LEGACY_BUCKET == 'true'
         working-directory: frontend
         env:
           REACT_APP_SITE_URL: https://community.anote.ai
@@ -68,7 +79,20 @@ jobs:
           REACT_APP_FRONT_END_HOST: ${{ secrets.REACT_APP_FRONT_END_HOST }}
           CI: false
         run: npm run build
-      - name: Configure AWS credentials
+      - name: Check AWS configuration
+        if: env.HAS_ROLE != 'true' && env.HAS_KEYS != 'true'
+        run: |
+          echo "::error::No AWS credentials. Add the repository secret AWS_ROLE_ARN (the same role ARN Anote-Landing-Page uses; its trust policy must allow repo:anote-ai@215381724/Community@1065272497:*)."
+          exit 1
+      # Preferred: GitHub OIDC with the shared deploy role (secret AWS_ROLE_ARN).
+      - name: Configure AWS credentials (OIDC)
+        if: env.HAS_ROLE == 'true'
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+      - name: Configure AWS credentials (access keys)
+        if: env.HAS_ROLE != 'true'
         uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
@@ -76,7 +100,7 @@ jobs:
           aws-region: ${{ secrets.AWS_REGION || 'us-east-1' }}
       - name: Deploy to S3 (anote.ai/community)
         env:
-          S3_BUCKET: ${{ vars.PATH_ROUTING_S3_BUCKET || secrets.S3_BUCKET_FRONTEND }}
+          S3_BUCKET: ${{ env.PATH_ROUTING_S3_BUCKET }}
         run: |
           # --delete is scoped to the community/ prefix.
           aws s3 sync frontend/build-path/static "s3://$S3_BUCKET/community/static" --delete \
@@ -90,7 +114,7 @@ jobs:
             --distribution-id "${{ vars.PATH_ROUTING_CLOUDFRONT_DISTRIBUTION_ID }}" \
             --paths "/community" "/community/*"
       - name: Deploy to S3 (legacy community.anote.ai)
-        if: env.LEGACY_SUBDOMAIN_DEPLOY != 'false'
+        if: env.LEGACY_SUBDOMAIN_DEPLOY != 'false' && env.HAS_LEGACY_BUCKET == 'true'
         env:
           S3_BUCKET: ${{ secrets.S3_BUCKET_FRONTEND }}
         run: |
@@ -103,7 +127,7 @@ jobs:
           aws s3 sync frontend/build/ s3://$S3_BUCKET \
             --exclude "*" --include "*.json" --include "*.xml" --cache-control "no-cache"
       - name: Invalidate CloudFront (legacy community.anote.ai)
-        if: env.LEGACY_SUBDOMAIN_DEPLOY != 'false'
+        if: env.LEGACY_SUBDOMAIN_DEPLOY != 'false' && env.HAS_LEGACY_BUCKET == 'true' && env.HAS_LEGACY_CF == 'true'
         env:
           CF_DISTRIBUTION: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
         run: |
