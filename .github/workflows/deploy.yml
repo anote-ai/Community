@@ -84,6 +84,20 @@ jobs:
         run: |
           echo "::error::No AWS credentials. Add the repository secret AWS_ROLE_ARN (the same role ARN Anote-Landing-Page uses; its trust policy must allow repo:anote-ai@215381724/Community@1065272497:*)."
           exit 1
+      # Prints the identity GitHub presents to AWS (not a secret). The role's
+      # trust policy "token.actions.githubusercontent.com:sub" must match `sub`.
+      - name: Show GitHub OIDC identity (for the AWS trust policy)
+        if: env.HAS_ROLE == 'true'
+        run: |
+          TOKEN=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
+          python3 - "$TOKEN" <<'PY'
+          import base64, json, sys
+          p = sys.argv[1].split(".")[1]
+          p += "=" * (-len(p) % 4)
+          d = json.loads(base64.urlsafe_b64decode(p))
+          print(json.dumps({k: d.get(k) for k in ("sub", "aud", "repository", "environment")}, indent=2))
+          PY
       # Preferred: GitHub OIDC with the shared deploy role (secret AWS_ROLE_ARN).
       - name: Configure AWS credentials (OIDC)
         if: env.HAS_ROLE == 'true'
