@@ -123,6 +123,12 @@ function Layout({ children }) {
                     <Link to="/events" className="ml-4 font-bold">
                         Anote Community
                     </Link>
+                    <a
+                        href="https://anote.ai/"
+                        className="ml-auto text-sm text-gray-300 hover:text-white"
+                    >
+                        ← anote.ai
+                    </a>
                 </header>
                 <main className="flex-1 bg-gray-900 p-6 overflow-y-auto">
                     {children}
@@ -172,9 +178,13 @@ function Sidebar({ onClose }) {
     return (
         <div className="flex flex-col w-64 bg-gray-900 border-r border-gray-700 h-full">
             <div className="flex items-center justify-between h-14 px-4">
-                {/* <a href="https://anote.ai" className="text-xl font-extrabold">
-          Armor Institute
-        </a> */}
+                {/* Full page load: the landing page is a separate app on anote.ai. */}
+                <a
+                    href="https://anote.ai/"
+                    className="inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white"
+                >
+                    <span aria-hidden="true">←</span> Back to anote.ai
+                </a>
                 {onClose && (
                     <button
                         onClick={onClose}
