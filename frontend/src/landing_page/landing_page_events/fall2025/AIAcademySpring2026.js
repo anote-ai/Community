@@ -169,7 +169,7 @@
 // export default AIAcademyPresentationsSpring2026;
 
 import "../../landing_page_styles/Agenda.css";
-import SEO, { COMMUNITY_URL } from "../../../util/SEO";
+import SEO, { eventJsonLd } from "../../../util/SEO";
 
 function AIAcademyPresentationsSpring2026() {
   const agendaItems = [
@@ -193,16 +193,13 @@ function AIAcademyPresentationsSpring2026() {
         title="AI Academy Spring 2026 — Student Projects"
         description="Anote AI Academy Spring 2026 student project presentations."
         path="/aiacademyspring2026"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "Event",
-          "name": "AI Academy Spring 2026 — Student Project Presentations",
-          "startDate": "2026-03-15",
-          "location": { "@type": "Place", "name": "New York, NY" },
-          "organizer": { "@type": "Organization", "name": "Anote AI", "url": "https://anote.ai" },
-          "description": "Anote AI Academy Spring 2026 student project presentations.",
-          "url": `${COMMUNITY_URL}/aiacademyspring2026`
-        }}
+        jsonLd={eventJsonLd({
+          name: "AI Academy Spring 2026 — Student Project Presentations",
+          description: "Anote AI Academy Spring 2026 student project presentations.",
+          path: "/aiacademyspring2026",
+          startDate: "2026-03-15",
+          image: "events_images/aidayspring2026.png"
+        })}
       />
       <div className="mx-auto max-w-7xl px-6 pt-24">
         <div className="mx-auto max-w-4xl text-center">

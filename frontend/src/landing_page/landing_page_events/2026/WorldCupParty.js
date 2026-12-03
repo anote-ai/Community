@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import AIDayVideo from "../AIDayVideo";
-import SEO, { COMMUNITY_URL } from "../../../util/SEO";
+import SEO, { eventJsonLd } from "../../../util/SEO";
 import EventActions from "../../landing_page_armor/EventActions";
 import "../../landing_page_styles/Agenda.css";
 import "../../landing_page_styles/Registrations.css";
@@ -68,16 +68,13 @@ function WorldCupParty() {
         title="Anote World Cup Party 2026"
         description="Anote's World Cup Finals Watch Party celebrating Soccer in New York City."
         path="/worldcup"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "Event",
-          "name": "Anote World Cup Party 2026",
-          "startDate": "2026-07-19",
-          "location": { "@type": "Place", "name": "New York, NY" },
-          "organizer": { "@type": "Organization", "name": "Anote AI", "url": "https://anote.ai" },
-          "description": "Anote's World Cup Finals Watch Party celebrating Soccer in New York City.",
-          "url": `${COMMUNITY_URL}/worldcup`
-        }}
+        jsonLd={eventJsonLd({
+          name: "Anote World Cup Party 2026",
+          description: "Anote's World Cup Finals Watch Party celebrating Soccer in New York City.",
+          path: "/worldcup",
+          startDate: "2026-07-19",
+          image: "events_images/worldcup.png"
+        })}
       />
     <div className="w-screen bg-gray-900 text-white flex flex-col items-center justify-center px-6 py-8">
       <h1 className="text-3xl md:text-5xl font-bold mb-8 text-center">
