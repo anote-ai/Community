@@ -194,7 +194,7 @@
 
 import AIDayVideo from "../AIDayVideo";
 import "../../landing_page_styles/Agenda.css";
-import SEO, { COMMUNITY_URL } from "../../../util/SEO";
+import SEO, { eventJsonLd } from "../../../util/SEO";
 
 function AIDayFall2025() {
     var agendaItems = [
@@ -256,16 +256,15 @@ function AIDayFall2025() {
         title="AI Day Fall 2025"
         description="Anote's Cornell Tech and Break Through AI Talks on fine-tuning LLMs and multimodal AI systems."
         path="/aidayfall2025"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "Event",
-          "name": "AI Day Fall 2025",
-          "startDate": "2025-12-09",
-          "location": { "@type": "Place", "name": "Cornell Tech, New York, NY" },
-          "organizer": { "@type": "Organization", "name": "Anote AI", "url": "https://anote.ai" },
-          "description": "Anote's Cornell Tech and Break Through AI Talks on fine-tuning LLMs and multimodal AI systems.",
-          "url": `${COMMUNITY_URL}/aidayfall2025`
-        }}
+        jsonLd={eventJsonLd({
+          name: "AI Day Fall 2025",
+          description: "Anote's Cornell Tech and Break Through AI Talks on fine-tuning LLMs and multimodal AI systems.",
+          path: "/aidayfall2025",
+          startDate: "2025-12-09",
+          image: "events_images/aidayfall2025.png",
+          venue: "Cornell Tech",
+          address: { streetAddress: "2 W Loop Rd", postalCode: "10044" }
+        })}
       />
       <div className="pt-10">
       <div className="text-white justify-center flex flex-col text-center pt-24">

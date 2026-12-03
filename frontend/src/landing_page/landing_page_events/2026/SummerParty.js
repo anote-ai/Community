@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import SEO, { COMMUNITY_URL } from "../../../util/SEO";
+import SEO, { eventJsonLd } from "../../../util/SEO";
 import EventActions from "../../landing_page_armor/EventActions";
 
 function SummerParty() {
@@ -58,16 +58,13 @@ function SummerParty() {
         title="Anote Summer Team Party 2026"
         description="Anote's Summer Team Party celebrating the Research Fellowship in New York City."
         path="/summerparty"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "Event",
+        jsonLd={eventJsonLd({
           name: "Anote Summer Team Party 2026",
-          startDate: "2026-08-07",
-          location: { "@type": "Place", name: "New York, NY" },
-          organizer: { "@type": "Organization", name: "Anote AI", url: "https://anote.ai" },
           description: "Anote's Summer Team Party celebrating the Research Fellowship in New York City.",
-          url: `${COMMUNITY_URL}/summerparty`,
-        }}
+          path: "/summerparty",
+          startDate: "2026-08-07",
+          image: "events_images/august.png"
+        })}
       />
       <div className="w-screen bg-gray-900 text-white flex flex-col items-center justify-center px-6 py-8">
         <h1 className="text-3xl md:text-5xl font-bold mb-8 text-center">
